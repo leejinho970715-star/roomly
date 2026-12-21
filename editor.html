@@ -721,6 +721,13 @@ body:has(#guideBook[open]){overflow:hidden}
 #guideBook a{display:block;margin:0 20px 22px;background:#b0e7bb;border:2px solid;border-radius:30px;text-align:center;color:inherit;font-weight:800;padding:10px}
 @media(max-width:760px),(max-height:550px){#quickRoom button{width:50px;height:50px;font-size:10px;gap:1px;box-shadow:2px 2px #111}#quickRoom svg{width:20px;height:20px}}
 @media(max-height:560px) and (min-width:370px){#quickRoom{left:max(10px,env(safe-area-inset-left));right:auto;bottom:max(8px,env(safe-area-inset-bottom));display:flex;gap:7px}#quickRoom button{width:46px;height:46px;font-size:10px;gap:1px}#quickRoom svg{width:18px;height:18px}}
+
+aside #quickRoom{display:flex;position:static;gap:6px;margin-left:auto}
+aside #quickRoom button{width:40px;height:40px;font-size:10px;gap:0;box-shadow:2px 2px #111}
+aside #quickRoom svg{width:16px;height:16px}
+aside .row:has(#quickRoom){gap:5px;justify-content:flex-start}
+aside .row:has(#quickRoom) h3{font-size:clamp(14px,4.3vw,17px);margin:0}
+@media(max-width:350px){aside .row:has(#quickRoom) small{display:none}}
 </style><div id="quickRoom" role="group" aria-label="퀵메뉴"><button aria-label="사용 매뉴얼" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>매뉴얼</button><button title="가구 라이브러리 맨 위로" aria-label="가구 라이브러리 맨 위로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12L12 5L19 12M12 5V21"/></svg>TOP</button></div>
 <dialog id="guideBook" aria-label="Roomly 사용 매뉴얼"><form method="dialog">Roomly 사용 매뉴얼<button aria-label="닫기">×</button></form><div id="guideBody">
 <details open><summary>01　공간 선택하기</summary><div>편집기 상단의 ‘건물 유형’에서 20가지 중 하나를 골라 보세요. 기존 배치를 유지하려면 ‘새 층에 추가’를 선택하세요. ‘현재 층 교체’는 그 층의 벽과 가구를 모두 바꿉니다.</div></details>
@@ -731,7 +738,7 @@ body:has(#guideBook[open]){overflow:hidden}
 <details><summary>06　저장하고 다시 열기</summary><div>작업은 현재 브라우저에 자동 저장됩니다. 다른 기기에서 이어서 작업하려면 ‘저장하기’로 파일을 내려받고 ‘불러오기’로 여세요. 편집기의 TOP은 가구 목록 맨 위로 이동합니다.</div></details>
 </div></dialog>
 <script>(()=>{const [help,up]=document.querySelectorAll('#quickRoom button'),book=document.getElementById('guideBook')
-help.onclick=()=>{book.showModal();document.getElementById("guideBody").scrollTop=0}
+const quick=help.parentElement,narrow=matchMedia("(max-width:900px),(max-height:560px)");function syncMenu(){if(narrow.matches&&document.body.classList.contains("open"))document.querySelector("aside .row").append(quick);else book.before(quick)}new MutationObserver(syncMenu).observe(document.body,{attributes:true,attributeFilter:["class"]});narrow.addEventListener("change",syncMenu);syncMenu();help.onclick=()=>{book.showModal();document.getElementById("guideBody").scrollTop=0}
 book.onclick=e=>{if(e.target===book){let r=book.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)book.close()}}
 const dest=document.getElementById('list')
 up.onclick=()=>{if(!dest.getClientRects().length)document.getElementById('library').click();dest.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
