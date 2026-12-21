@@ -69,7 +69,7 @@ article .row button{flex:1;padding:9px 5px;font-size:13px}article .row button:nt
 @media(max-width:900px),(max-height:560px){#levels{left:0;top:54px}#levels>*{padding:7px 9px;font-size:12px}}
 @media(max-width:540px){#levels{top:94px;gap:3px}#levels>*{padding:5px 6px;font-size:11px}#floorSelect{width:26vw}#building{padding:15px}}
 @media(max-width:365px){#levels>*{padding:5px 3px;font-size:10px}}</style>
-<header><button class=green id=library>＋ 가구</button><strong><a href="./?v=building"><img alt="Roomly" src="logo.svg?v=smile" style="width:123px"></a></strong><input id=title value="나의 해피룸" aria-label="프로젝트 이름"><small id=statusText style="margin-right:auto">✓ 자동 저장</small><button id=undo>↶ 실행 취소</button><button id=redo>↷</button><button id=clearAll>빈 방</button><button id=openFile>불러오기</button><input hidden type=file id=file accept=".json"><button class=green id=save>↓ 저장하기</button></header>
+<header><button class=green id=library>＋ 가구</button><strong><a href="./?v=quick"><img alt="Roomly" src="logo.svg?v=smile" style="width:123px"></a></strong><input id=title value="나의 해피룸" aria-label="프로젝트 이름"><small id=statusText style="margin-right:auto">✓ 자동 저장</small><button id=undo>↶ 실행 취소</button><button id=redo>↷</button><button id=clearAll>빈 방</button><button id=openFile>불러오기</button><input hidden type=file id=file accept=".json"><button class=green id=save>↓ 저장하기</button></header>
 <aside><div class=row><h3>가구 라이브러리</h3><small id=count></small></div><input id=search placeholder="⌕　가구와 소품 검색"><div id=chips></div><div id=list></div></aside>
 <div id="levels"><button id="buildMenu">▦ 건물 유형</button><select id="floorSelect" aria-label="편집할 층"></select><button id="addLevel" title="빈 층 추가">＋ 층</button><button id="stairs">계단</button><button id="allLevels">전체 보기</button></div>
 <dialog id="building">
@@ -696,8 +696,42 @@ $('title').onchange=e=>{record();project.name=e.target.value;save()}
 $('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([serialize()]));a.download=project.name+'.json';a.click()}
 $('openFile').onclick=()=>$('file').click()
 $('file').onchange=async e=>{try{let p=decode(JSON.parse(await e.target.files[0].text()));record();loadProject(p)}catch{alert('Roomly 파일을 확인해 주세요.')}e.target.value=''}
-window.onkeydown=e=>{if($('building').open)return;if(e.target.tagName=='INPUT')return;if(e.key=='Escape')tool('');if(e.ctrlKey&&e.key=='z')$('undo').click();if(sel>=0){let b=panel.querySelectorAll('.row button');if(e.key.toLowerCase()=='r')b[0].click();if(e.key=='Delete')b[2].click()}}
+window.onkeydown=e=>{if($('building').open||$('guideBook').open)return;if(e.target.tagName=='INPUT')return;if(e.key=='Escape')tool('');if(e.ctrlKey&&e.key=='z')$('undo').click();if(sel>=0){let b=panel.querySelectorAll('.row button');if(e.key.toLowerCase()=='r')b[0].click();if(e.key=='Delete')b[2].click()}}
 window.onresize=view;if(matchMedia('(max-width:900px)').matches){hint='가구를 끌어 이동 · 빈 곳을 끌어 회전 · 두 손가락으로 확대';document.getElementById("hint").textContent=hint}build()
 const requested=new URLSearchParams(location.search).get('kind')
-if(Object.hasOwn(typeInfo,requested)){selectKind(requested);openBuilding();history.replaceState(null,'',location.pathname+'?v=building')}
-</script></html>
+if(Object.hasOwn(typeInfo,requested)){selectKind(requested);openBuilding();history.replaceState(null,'',location.pathname+'?v=quick')}
+</script><style>
+#quickRoom{position:fixed;right:clamp(12px,2vw,30px);bottom:calc(env(safe-area-inset-bottom) + 110px);display:grid;gap:10px;z-index:2}
+#quickRoom button,#guideBook button{display:grid;place-content:center;justify-items:center;background:#fffdf5;color:#161616;font:bold 12px/1.2 system-ui;border:2px solid;border-radius:50%;width:66px;height:66px;padding:0;box-shadow:3px 3px #161616;cursor:pointer;gap:3px;transition:transform .2s}
+#quickRoom button:first-child{background:#ffdd31}
+#quickRoom button:hover,#guideBook button:hover{transform:translateY(-3px);background:#ffb9da}
+#quickRoom svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#quickRoom [hidden]{display:none}
+#guideBook{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(520px,92vw);max-height:82dvh;border:2px solid #151515;border-radius:24px;padding:0;color:#151515;background:#fffdf6;box-shadow:6px 6px #111;overscroll-behavior:contain;font:16px/1.65 system-ui;letter-spacing:-.03em;word-break:keep-all;text-align:left}
+#guideBook::backdrop{background:#1118}
+body:has(#guideBook[open]){overflow:hidden}
+#guideBook form{display:flex;align-items:center;justify-content:space-between;background:#ffdd31;border-bottom:2px solid;padding:16px 20px;font-size:21px;font-weight:900;position:sticky;top:0;margin:0}
+#guideBook button{width:34px;height:34px;font-size:22px;box-shadow:2px 2px #111}
+#guideBook details{margin:0 20px;padding:15px 0;border-bottom:1px solid #ddd8cc}
+#guideBook summary{cursor:pointer;font-weight:800}
+#guideBook details div{margin-top:9px;font-size:15px;color:#434239}
+#guideBook details:last-of-type{border:none;margin-bottom:10px}
+#guideBook a{display:block;margin:0 20px 22px;background:#b0e7bb;border:2px solid;border-radius:30px;text-align:center;color:inherit;font-weight:800;padding:10px}
+@media(max-width:760px),(max-height:550px){#quickRoom button{width:50px;height:50px;font-size:10px;gap:1px;box-shadow:2px 2px #111}#quickRoom svg{width:20px;height:20px}}
+@media(max-height:450px){#quickRoom{bottom:12px;display:flex}}
+</style><div id="quickRoom" role="group" aria-label="퀵메뉴"><button aria-label="사용 매뉴얼" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>매뉴얼</button><button title="가구 라이브러리 맨 위로" aria-label="가구 라이브러리 맨 위로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12L12 5L19 12M12 5V21"/></svg>TOP</button></div>
+<dialog id="guideBook" aria-label="Roomly 사용 매뉴얼"><form method="dialog">Roomly 사용 매뉴얼<button aria-label="닫기">×</button></form>
+<details open><summary>01　공간 선택하기</summary><div>편집기 상단의 ‘건물 유형’에서 20가지 중 하나를 골라 보세요. 기존 배치를 유지하려면 ‘새 층에 추가’를 선택하세요. ‘현재 층 교체’는 그 층의 벽과 가구를 모두 바꿉니다.</div></details>
+<details><summary>02　방 크기와 벽 설정하기</summary><div>‘방 설정’에서 크기를 조정하세요. ‘벽 그리기’에서 시작점과 끝점을 차례로 눌러 방을 나눕니다. 다른 곳에서 시작하려면 ‘선 끊기’를 누르고 마치면 ‘완료’를 선택하세요.</div></details>
+<details><summary>03　가구와 소품 배치하기</summary><div>라이브러리에서 가구를 검색해 누른 뒤 원하는 자리로 끌어 보세요. 가구를 선택하면 세부 설정이 열립니다. 키보드에서는 R로 회전하고 Delete로 지울 수 있어요.</div></details>
+<details><summary>04　시점과 조명 바꾸기</summary><div>3D 뷰에서 빈 곳을 끌어 회전하고 휠이나 두 손가락으로 확대하세요. 조명 버튼으로 빛을 바꾸고 ‘기본 시점’으로 돌아올 수 있어요.</div></details>
+<details><summary>05　계단으로 층 연결하기</summary><div>‘＋ 층’으로 최대 8층까지 만들 수 있어요. 아래층에서 ‘계단’을 눌러 계단을 배치하고 위층에서 위치를 확인하세요. ‘전체 보기’로 층별 구조를 함께 살펴보세요.</div></details>
+<details><summary>06　저장하고 다시 열기</summary><div>작업은 현재 브라우저에 자동 저장됩니다. 다른 기기에서 이어서 작업하려면 ‘저장하기’로 파일을 내려받고 ‘불러오기’로 여세요. 편집기의 TOP은 가구 목록 맨 위로 이동합니다.</div></details>
+</dialog>
+<script>(()=>{const [help,up]=document.querySelectorAll('#quickRoom button'),book=document.getElementById('guideBook')
+help.onclick=()=>{book.showModal();book.scrollTop=0}
+book.onclick=e=>{if(e.target===book){let r=book.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)book.close()}}
+const dest=document.getElementById('list')
+up.onclick=()=>{if(!dest.getClientRects().length)document.getElementById('library').click();dest.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
+
+})()</script></html>
