@@ -1,111 +1,51 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#ffec42">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="favicon.svg?v=smile" type="image/svg+xml"><meta name="theme-color" content="#ffec42">
 <meta name="description" content="벽을 그리고 가구와 소품 81종을 배치해 보세요. 설치 없이 브라우저에서 시작하는 3D 인테리어 편집기 Roomly.">
 <meta property="og:title" content="Roomly | 내 손으로 꾸미는 3D 공간"><meta property="og:locale" content="ko_KR"><meta property="og:type" content="website"><meta property="og:description" content="평면도에 벽을 그리고 가구를 옮기며 나만의 공간을 설계해 보세요.">
-<meta property="og:image" content="https://leejinho970715-star.github.io/roomly/og.jpg"><meta property="og:image:width" content="1734"><meta property="og:image:height" content="907"><meta property="og:image:alt" content="Roomly 거실과 침실 3D 인테리어"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://leejinho970715-star.github.io/roomly/og.jpg?v=smile"><meta property="og:image:width" content="1734"><meta property="og:image:height" content="907"><meta property="og:image:alt" content="노란 바탕에 웃는 ROOMLY 로고와 3D 소파, 조명, 꽃병"><meta name="twitter:image" content="https://leejinho970715-star.github.io/roomly/og.jpg?v=smile"><meta property="og:image:type" content="image/jpeg"><meta property="og:site_name" content="Roomly"><meta name="twitter:card" content="summary_large_image">
 <title>Roomly — 가구를 옮기기 전에, 3D로 먼저</title>
 <link rel="preload" href="pop.png" as="image">
 <style>
-:root{--yellow:#ffec42;--sky:#89c0ea;--green:#08d58a;--pink:#ff86be;--purple:#b298ff;--ink:#101010}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}h1,h2,h3,p,figure{margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit}a:focus-visible,button:focus-visible,summary:focus-visible{outline:4px dashed #3350fb;outline-offset:5px}
-.mass{font-family:"Arial Black",Arial,sans-serif;line-height:.88;font-weight:1000;letter-spacing:-.08em;-webkit-text-stroke:.026em currentColor}
-header{position:fixed;top:0;left:0;width:100%;z-index:9;text-align:center;padding:22px 0 65px;pointer-events:none;background:linear-gradient(var(--sky) 14%,transparent);color:var(--yellow);transition:background-color .35s}
-header a{pointer-events:auto;font-size:24px;display:inline-block;letter-spacing:-1.3px;font-weight:1000}header span{font-size:.57em;letter-spacing:-.03em;vertical-align:top}
-.start header{background:none;color:#111}.start header a{font-size:29px}
-.side{position:fixed;z-index:10;right:0;top:40%;background:#99dadb;padding:16px 11px;writing-mode:vertical-rl;font-size:13px;font-weight:bold;letter-spacing:1px;display:flex;gap:20px;align-items:center}.side b{font-size:20px;writing-mode:horizontal-tb}
-.launch,.stamp{display:grid;place-content:center;text-align:center;aspect-ratio:1;border-radius:50%;font-weight:800}
-.launch{position:fixed;z-index:12;right:3.5vw;bottom:5vh;width:104px;background:#080808;color:white;font-size:14px;transition:scale .25s}
-.launch:hover{scale:1.12}.launch:after{content:"";position:absolute;inset:9%;border:2px solid transparent;border-bottom-color:white;border-radius:50%;animation:spin 5s linear infinite}.launch span{transform:rotate(-13deg);line-height:1.35}
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes appear{0%{opacity:0;transform:translateY(90px) scale(.25) rotate(-40deg)}75%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:none}}
-@keyframes bob{from{translate:0 -3%;rotate:-4deg}to{translate:0 4%;rotate:5deg}}
-@keyframes flow{to{transform:translateX(-50%)}}
-.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.intro{height:185vh;background:var(--yellow)}
-.intro .pin{display:grid;align-content:center;text-align:center;justify-items:center;gap:clamp(10px,2.5vh,36px)}
-h1{font-size:clamp(32px,min(6.2vw,9vh),118px);line-height:1.07;letter-spacing:-.085em;font-weight:950}
-h1 em{font-family:Georgia,serif;font-weight:normal}
-.objects{display:flex;align-items:center;justify-content:center;width:min(86vw,144vh);margin:0 auto;gap:.6vw}
-.pop{display:block;aspect-ratio:1;background:url(pop.png) no-repeat;background-size:195.7% 200%;background-position:0 0}
-.p1{background-position:100% 0;background-size:206% 200%}.p2{background-position:0 100%}.p3{background-position:100% 100%;background-size:206% 200%}
-.objects>div{width:21%;animation:appear .8s cubic-bezier(.19,.88,.35,1.17) backwards;animation-delay:calc(.1s * var(--i))}
-.objects>div:first-child{width:26%}.objects .pop{animation:bob 3.1s ease-in-out infinite alternate;animation-delay:calc(-1.3s * var(--i))}
-.stamp{position:relative;background:var(--sky);color:white;animation:spin 16s linear infinite}
-.stamp svg{width:100%;overflow:visible}.stamp text{font:bold 11px Arial;letter-spacing:.7px;fill:white}
-.stamp:before{content:"";position:absolute;inset:-2%;z-index:-1;background:radial-gradient(circle at center,var(--sky) 68%,transparent 69%)}
-.intro p{font-size:clamp(16px,1.55vw,26px);font-weight:bold;letter-spacing:-.04em;line-height:1.6}
-.scroll{position:absolute;bottom:4.5vh;font-size:12px;letter-spacing:2px;font-weight:800;left:50%;transform:translateX(-50%);white-space:nowrap}
-.wave{position:absolute;inset:0;background:var(--sky);color:var(--yellow);display:grid;place-content:center;transform:translateY(110%);pointer-events:none}
-.wave b{font-size:19vw;white-space:nowrap}.wave p{font-size:clamp(18px,3vw,60px);margin-top:4vh}
-.rail{height:480vh}.track{display:flex;height:100%;width:max-content;will-change:transform}
-.slide{width:100vw;flex:none;text-align:center;display:flex;justify-content:center;align-items:center;flex-direction:column;position:relative;gap:4vh}
-.art{position:relative;width:100%;display:grid;place-items:center;height:min(50vh,37vw)}
-.art strong{color:var(--color);font-size:min(24vw,35vh);transform:scaleY(1.53);letter-spacing:-.065em}
-.art i{position:absolute;width:min(47vw,55vh);filter:drop-shadow(0 2vh 1vh #37271316)}
-.slide h2{font-size:clamp(31px,4vw,75px);line-height:1.15;letter-spacing:-.065em}
-.copy{padding:0 10%;max-width:1250px}.copy p,.details p,.try p{font-size:clamp(16px,1.36vw,23px);line-height:1.72;letter-spacing:-.04em;margin:16px auto 0;max-width:730px}
-.dots{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);display:flex;gap:10px}.dots button{border:none;background:#ddd;border-radius:20px;padding:0;width:36px;height:9px;transition:background .2s}
-.dots button[aria-current=true]{background:black}
-.ticker{overflow:hidden;background:var(--yellow);padding:4vw 0 2vw}.ticker div{display:flex;width:max-content;animation:flow 22s linear infinite;color:var(--sky);font-size:16vw}.ticker span{padding-right:5vw}
-.try{padding:5vh 8vw 11vh;background:var(--yellow);display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:5vw}
-.kicker{font-weight:900;font-size:14px;letter-spacing:.08em;margin-bottom:20px}
-.try h2,.details h2,.faq h2{font-size:clamp(33px,4.55vw,90px);line-height:1.14;letter-spacing:-.075em}
-.switch{display:flex;margin:26px 0 12px;gap:9px}.switch button,.pill{border:2px solid #111;background:none;border-radius:100px;padding:14px 24px;font-weight:bold;font-size:16px;display:inline-block;transition:.25s}
-.switch button[aria-pressed=true],.pill{background:#111;color:white}.pill:hover{background:var(--green);color:#111}
-#result{min-height:5.2em}.floor{width:100%;display:block}.floor g{transition:transform .8s cubic-bezier(.2,.75,.25,1)}.couch{transform:translate(132px,100px)}.table{transform:translate(233px,234px)}.alt .couch{transform:translate(88px,298px) rotate(-90deg)}.alt .table{transform:translate(235px,214px)}.alt .path{opacity:0}.pathB{opacity:0}.alt .pathB{opacity:1}
+:root{--y:#ffec42;--sky:#98ceff;--mint:#6ae5a7;--pink:#ff97cf;--lilac:#bba8ff;--paper:#fffdf6;--ink:#121212}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}a{text-decoration:none;color:inherit}button{font:inherit;color:inherit;cursor:pointer}h1,h2,h3,p,figure{margin:0}h1,h2,h3{letter-spacing:-.07em;line-height:1.14}h1{font-size:clamp(42px,5.35vw,96px);font-weight:950}h2{font-size:clamp(33px,4vw,72px)}p{font-size:clamp(16px,1.3vw,22px);line-height:1.7;letter-spacing:-.04em}header{position:sticky;top:0;background:var(--y);border-bottom:2px solid;z-index:10}nav,.row,.switch{display:flex;align-items:center;gap:16px}nav{width:min(90%,1480px);margin:auto;justify-content:space-between;height:79px;font-size:15px;font-weight:bold}nav img,footer img{width:156px;display:block}nav .row{gap:3vw}nav .row a:hover{text-decoration:underline;text-underline-offset:5px}section{scroll-margin-top:75px}button,.pill{display:inline-flex;justify-content:center;align-items:center;border:2px solid var(--ink);border-radius:99px;padding:14px 23px;font-weight:800;background:var(--paper);transition:transform .22s,box-shadow .22s;white-space:nowrap}.pill,button[aria-pressed=true]{background:#111;color:white}.pill:hover,button:hover{transform:translateY(-3px);box-shadow:0 4px 0 #0004}.pill:active,button:active{transform:none}a:focus-visible,button:focus-visible,summary:focus-visible{outline:4px solid #3850ef;outline-offset:4px}
+.hero{background:var(--y);border-bottom:2px solid;overflow:hidden}.heroIn,.try,.pair,.choose,.steps{width:min(90%,1480px);margin:auto;display:grid;align-items:center;gap:4vw;grid-template-columns:1fr 1fr}.heroIn{padding:clamp(56px,6vw,112px) 0;grid-template-columns:.94fr 1.06fr;min-height:74svh}.hero p{margin:26px 0 30px}.hero .pill{padding:20px 28px;font-size:18px}.kicker{font-size:14px;letter-spacing:.025em;font-weight:900;margin-bottom:22px}.intro .kicker{display:inline-block;padding:9px 14px;border:2px solid;border-radius:8px;background:var(--pink);transform:rotate(-3deg)}
+.intro h1 span{position:relative;white-space:nowrap}.intro h1 span:after{content:"";position:absolute;bottom:-9%;left:-1%;border-top:6px solid;border-radius:50%;width:103%;height:8%;transform:rotate(-3deg)}
+.demo{position:relative;transform:rotate(2deg);border:2px solid;border-radius:25px;background:var(--paper);box-shadow:7px 8px 0 #111;overflow:hidden;animation:open .8s both}
+@keyframes open{from{transform:translateY(25px) rotate(6deg);opacity:0}}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:2px solid;font-weight:bold;font-size:14px}.bar button{font-size:13px;background:var(--mint);padding:8px 13px}
+.board{position:relative;aspect-ratio:1.35;overflow:hidden;background-color:#fffdf5;background-image:linear-gradient(#6a90471e 1px,transparent 1px),linear-gradient(90deg,#6a90471e 1px,transparent 1px);background-size:6.25% 8.333%}
+.rug{position:absolute;left:13%;top:34%;width:76%;height:53%;border-radius:50%;transform:rotate(-9deg);background:repeating-linear-gradient(90deg,#9bcfff 0 7%,#b3deff 7% 14%);border:5px solid #7db8f5;box-shadow:0 3px 0 #588ecd}
+.pop{display:block;aspect-ratio:1;background:url(pop.png) no-repeat;background-size:195.7% 200%}.p1{background-position:100% 0;background-size:206% 200%}.p2{background-position:0 100%}.p3{background-position:100% 100%;background-size:206% 200%}
+.board button{padding:0;border:0;background-color:transparent;border-radius:0;position:absolute;touch-action:none;cursor:grab;transform:translate(-50%,-50%);filter:drop-shadow(0 9px 5px #34283138);box-shadow:none;transition:left .5s,top .5s,scale .25s;transform-origin:left top}
+.board button:hover{scale:1.045}.board button.drag{transition:none;cursor:grabbing}.board button:focus-visible{outline-offset:-5px}.demo small{display:block;text-align:center;border-top:2px solid;padding:12px 5px;font-size:14px;font-weight:bold}
+.wrap{width:min(90%,1480px);margin:auto;padding:clamp(65px,8vw,130px) 0}.choose{width:100%;margin-top:42px;gap:4vw;grid-template-columns:.95fr 1.05fr}.choices{display:grid;gap:12px}.choices button{border-radius:17px;padding:22px;text-align:left;justify-content:flex-start;gap:18px;font-size:clamp(16px,1.5vw,25px);letter-spacing:-.05em;white-space:normal}.choices button[aria-pressed=true]{background:var(--tint);color:black;box-shadow:4px 4px black}.choices button:after{content:"↗";margin-left:auto}.choices button[aria-pressed=true]:after{content:"→"}.choices b{font-size:14px;letter-spacing:0}
+.answer{position:relative;overflow:hidden;background:var(--mint);border-radius:26px;border:2px solid;padding:28px 7%;transition:background .35s}.answer i{margin:auto;width:min(62%,300px);filter:drop-shadow(0 15px 12px #0002)}.answer h3,.steps h3{font-size:clamp(25px,2.2vw,42px)}.answer p,.steps p{margin-top:12px;min-height:3.4em}
+#compare{background:var(--sky);padding:7vw 0;border-block:2px solid}.try{grid-template-columns:1fr 1.1fr}.compareCopy p,.pair p{margin:20px 0}.switch{gap:8px}.switch button{padding:13px 19px}#result{min-height:5.1em}.floor{background:var(--paper);border:2px solid;border-radius:22px;box-shadow:6px 6px #111}
+.floor{width:100%;display:block}.floor g{transition:transform .8s cubic-bezier(.2,.75,.25,1)}.couch{transform:translate(132px,100px)}.table{transform:translate(233px,234px)}.alt .couch{transform:translate(88px,298px) rotate(-90deg)}.alt .table{transform:translate(235px,214px)}.alt .path{opacity:0}.pathB{opacity:0}.alt .pathB{opacity:1}
 .floor text{font:700 13px Arial}.floor .measure{stroke:#121212;stroke-width:1;fill:none}
-.details{padding:11vh 8vw;overflow:hidden}.details .mass{font-size:15vw;text-align:center;white-space:nowrap;line-height:1.1;margin:0 -10vw 6vh}
-.details .mass span{color:var(--pink)}.pair{display:grid;grid-template-columns:1.08fr 1fr;gap:5vw;align-items:center}.pair img{width:100%;display:block}.pair small{display:block;margin-top:10px;color:#626262}.details p{margin:18px 0 30px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:10vh;gap:4vw}.steps h3{font-size:clamp(24px,2.5vw,48px);letter-spacing:-.06em}.steps b{display:block;font-size:54px;color:var(--green);margin-bottom:20px}.steps article:nth-child(2) b{color:#6aace3}.steps article:nth-child(3) b{color:#eb65a6}
-.faq{padding:10vh 10vw 13vh;background:var(--sky)}details{border-bottom:2px solid;padding:24px 0}summary{font-size:clamp(19px,2vw,38px);letter-spacing:-.055em;cursor:pointer;font-weight:bold;list-style:none;padding-right:30px;position:relative}summary:after{content:"+";position:absolute;right:0}details[open] summary:after{content:"−"}details p{font-size:18px;line-height:1.8;max-width:900px;padding-top:15px}
-footer{height:100svh;min-height:560px;display:grid;text-align:center;align-content:center;justify-items:center;background:var(--yellow);position:relative;overflow:hidden}
-footer h2{font-size:min(13vw,19vh);color:#78b7eb}footer i{width:min(36vh,60vw);margin:-4vh 0 -1vh;animation:bob 3s ease-in-out infinite alternate}footer nav{position:absolute;bottom:30px;left:5vw;font-weight:900;font-size:14px}footer .pill{font-size:19px}
-.reveal{transition:transform .9s,opacity .9s}.before{opacity:0;transform:translateY(55px)}
-@media(max-width:760px){
-header{padding:16px 0 40px}header a,.start header a{font-size:21px}.launch{width:77px;font-size:12px;right:14px;bottom:19px}.side{padding:10px 6px;gap:12px;font-size:10px}.side b{font-size:14px}
-.objects{width:min(84vw,45vh);display:grid;grid-template-columns:1fr 1fr;gap:0}
-.objects>div,.objects>div:first-child{width:100%}.objects>div:nth-child(4){display:none}.objects>div:nth-child(2){width:85%}.objects>div:nth-child(3){order:3}.intro p{font-size:15px;width:80%}h1{font-size:9vw}.wave p{font-size:5vw;width:auto}.intro .pin{gap:2vh}.scroll{bottom:4vh;font-size:10px}
-.art{height:38vh}.art i{width:min(76vw,39vh)}.art strong{font-size:24vw;transform:scaleY(2.1)}.copy{padding:0 9vw}.copy p{font-size:16px}.copy h2{font-size:7.2vw}.slide{gap:3vh}.dots{bottom:7%}
-.try,.pair,.steps{grid-template-columns:1fr}.try,.details,.faq{padding:65px 7vw}.try{gap:0}.switch button{padding:11px 15px}.steps{margin-top:40px}.steps b{font-size:32px;margin:0 0 8px}.details .mass{margin-bottom:30px}.pair{gap:34px}details p{font-size:16px}footer nav{font-size:11px}footer h2{font-size:14vw}
-}
-@media(max-height:560px){.objects{display:flex;width:108vh}.objects>div,.objects>div:nth-child(2){width:23%}h1{font-size:7.4vh}.intro p{font-size:14px}.scroll,.side{display:none}.slide{gap:2vh}.art{height:39vh}.art i{width:43vh}.art strong{font-size:26vh}.copy h2{font-size:6vh}.copy p{font-size:14px;margin-top:6px}.launch{width:65px;font-size:11px}.dots{bottom:4%}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rail,.intro{height:auto}.pin{position:relative}.rail .pin{height:auto}.track{display:block;width:100%}.slide{min-height:88vh}.dots,.wave{display:none}.before{opacity:1;transform:none}}
-.switch button{white-space:nowrap;padding:13px clamp(13px,1.6vw,28px)}.intro .pin{padding-top:2vh}
-@media(max-width:1000px){.copy{padding:0 15%}.launch{width:81px;right:15px;bottom:15px;font-size:12px}.slide{gap:2vh}}
-@media(max-width:760px){.copy{padding:0 10%}.slide{padding-bottom:4vh}.intro p{width:91%;font-size:clamp(13px,3.65vw,16px)}.try{display:flex;flex-direction:column}.try .reveal{display:contents}.try .kicker,.try h2,.try p,.try .switch{width:100%}.try .floor{order:2;margin-top:12px}.try .switch{order:1}.try #result{order:3;margin-top:0}.try .pill{order:4;margin-top:18px}.switch button{flex:1}.side{right:0}.steps p,.faq p{padding-right:15px}.launch{width:72px}.scroll{left:46%}}
-@media(max-height:690px) and (max-width:760px){.intro .pin{gap:6px}.objects{width:min(79vw,43vh)}.slide .copy p{font-size:14px}.slide{gap:8px}.art{height:34vh}.art i{width:min(65vw,34vh)}}
-@media(prefers-reduced-motion:reduce){.try .reveal{opacity:1}.track{will-change:auto}}
-</style></head>
-<body class="start">
-<header><a href="#home">ROOMLY <span>3D</span></a></header>
-<a class="launch" href="editor.html?v=materials1" aria-label="3D 편집기 열기"><span>방 꾸미기<br>↗</span></a>
-<a class="side" href="#compare"><b>R.</b>배치 비교 ↓</a>
-<main id="home">
-<section class="intro"><div class="pin">
-<h1>가구를 옮기기 전에,<br>먼저 <em>3D</em>로 놓아보세요</h1>
-<div class="objects" aria-hidden="true">
-<div style="--i:0"><i class="pop"></i></div>
-<div style="--i:1"><div class="stamp"><svg viewBox="0 0 100 100"><defs><path id="orbit" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs><text><textPath href="#orbit" textLength="225">MAKE IT YOURS ✳ MAKE IT YOURS ✳ </textPath></text><path d="M32 52h36M52 36l16 16-16 16" fill="none" stroke="white" stroke-width="5"/></svg></div></div>
-<div style="--i:2"><i class="pop p1"></i></div>
-<div style="--i:3"><i class="pop p2"></i></div>
-<div style="--i:4"><i class="pop p3"></i></div>
-</div>
-<p>방을 그리고 가구를 배치해 보세요.<br>설치나 가입 없이 브라우저에서 바로 시작해요.</p>
-<a class="scroll" href="#ideas">SCROLL TO EXPLORE　↓</a>
-<div class="wave" aria-hidden="true"><b class="mass">ROOMLY</b><p>우리 집, 어디부터 바꿔 볼까요?</p></div>
-</div></section>
-<section class="rail" id="ideas" aria-label="공간별 활용 예시"><div class="pin">
-<div class="track">
-<article class="slide" style="--color:var(--green)"><div class="art" aria-hidden="true"><strong class="mass">MOVE</strong><i class="pop p0"></i></div><div class="copy"><h2>새 소파, 지나갈 자리는 남을까요?</h2><p>마음에 든 소파가 있다면 먼저 거실에 놓아 보세요. 테이블을 조금씩 밀어 보면서 현관에서 주방까지 이어지는 길을 확인해요.</p></div></article>
-<article class="slide" style="--color:var(--sky)"><div class="art" aria-hidden="true"><strong class="mass">WORK</strong><i class="pop p2"></i></div><div class="copy"><h2>침실 한쪽에 일할 곳이 필요하다면</h2><p>책상과 의자를 놓고 파티션으로 침대와 나눠 보세요. 평면도로 간격을 보고, 3D로 돌려 보면서 창문이 가려지는지도 살펴볼 수 있어요.</p></div></article>
-<article class="slide" style="--color:var(--pink)"><div class="art" aria-hidden="true"><strong class="mass">LIGHT</strong><i class="pop p1"></i></div><div class="copy"><h2>낮에 고른 색, 저녁에도 좋을까요?</h2><p>햇살 아래서 밝아 보이던 원목도 저녁 조명에서는 다르게 보여요. 소파 곁에 램프를 놓고 세 가지 조명에서 색과 그림자를 비교해 보세요.</p></div></article>
-<article class="slide" style="--color:var(--purple)"><div class="art" aria-hidden="true"><strong class="mass">STYLE</strong><i class="pop p3"></i></div><div class="copy"><h2>큰 가구를 바꾸지 않아도 돼요</h2><p>같은 소파 앞에 다른 러그를 깔고, 창가에 식물을 놓아 보세요. 가구와 소품 81종 중에서 골라 색과 크기를 바꿀 수 있어요.</p></div></article>
-</div><div class="dots" aria-label="활용 예시 선택"></div></div></section>
-<section id="compare"><div class="ticker" aria-hidden="true"><div class="mass"><span>MAKE YOUR PLAN ✳</span><span>MAKE YOUR PLAN ✳</span></div></div>
-<div class="try"><div class="reveal"><div class="kicker">TRY IT　 /　 4.8 × 3.6 M</div>
+
+.details{padding:9vw 0}.pair>*{min-width:0}.pair img{display:block;width:100%;border-radius:24px;border:2px solid}.pair small{display:block;margin-top:10px;color:#57534d}.steps{grid-template-columns:repeat(3,1fr);align-items:start;margin-top:75px;gap:4vw}.steps b{display:inline-block;margin-bottom:20px;padding:10px 20px;background:var(--mint);border:2px solid;border-radius:50%;transform:rotate(-9deg);font-size:22px}.steps article:nth-child(2) b{background:var(--pink)}.steps article:last-child b{background:var(--lilac)}
+.faq{background:#ede8ff;padding:7vw 8vw;border-block:2px solid}.faq h2{margin-bottom:36px}details{border-bottom:1px solid;padding:22px 0}summary{list-style:none;position:relative;padding-right:35px;cursor:pointer;font-size:clamp(19px,1.7vw,28px);font-weight:bold;letter-spacing:-.055em}summary:after{content:"＋";position:absolute;right:0}details[open] summary:after{content:"−"}details p{padding-top:16px;max-width:850px}
+footer{background:var(--y);padding:6vw 5vw;display:flex;align-items:center;justify-content:space-between;gap:28px}footer strong{font-size:clamp(24px,3vw,56px);letter-spacing:-.07em}
+.reveal{transition:opacity .7s,transform .7s}.before{opacity:0;transform:translateY(30px)}
+@media(max-width:1000px){.heroIn{gap:2vw}h1{font-size:5.2vw}.hero .row{font-size:13px}.hero .pill{font-size:15px;padding:15px 18px}.bar{padding:11px}.demo small{font-size:12px}.choices button{padding:16px 12px;gap:9px}.try{grid-template-columns:1fr 1fr}.switch button{padding:12px}}
+@media(max-width:760px){nav{height:64px}nav .row{display:none}nav img{width:126px}nav .pill{padding:11px 16px;font-size:13px}.heroIn,.try,.choose,.pair,.steps{grid-template-columns:1fr;gap:32px}.heroIn{padding:39px 0 49px;min-height:0}.intro{text-align:center}.intro .row{justify-content:center}.intro .kicker{font-size:12px;margin-bottom:15px;padding:6px 11px}h1{font-size:clamp(35px,9.4vw,59px)}.hero p{margin:20px 0;font-size:15px}.demo{width:96%;margin:auto;transform:rotate(1deg);border-radius:18px;box-shadow:4px 5px #111}.bar{font-size:13px;padding:8px 12px}.bar button{padding:6px 10px}.choices{grid-template-columns:1fr 1fr;gap:8px}.choices button{font-size:14px;padding:13px 8px;justify-content:center}.choices button:after,.choices b{display:none}.answer{padding:20px}.answer i{width:53%}.answer p{min-height:5em}.choose{margin-top:24px;gap:21px}#compare,.details,.faq{padding-block:58px}.compareCopy{display:contents}.try{gap:16px}.try .kicker,.try p{margin:0}.try .floor{order:2}.switch{order:1}.switch button{flex:1}.try #result{order:3;margin-top:10px}.try .pill{order:4}.steps{margin-top:54px}.steps b{margin-bottom:12px}.steps p{min-height:0}.faq{padding-inline:5vw}footer{padding:48px 15px;flex-direction:column}footer img{width:120px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.before{opacity:1;transform:none}}
+</style></head><body>
+<header><nav><a href="#home"><img src="logo.svg?v=smile" alt="Roomly"></a><div class="row"><a href="#ideas">활용 아이디어</a><a href="#compare">배치 비교</a><a href="#guide">사용법</a><a href="#faq">FAQ</a></div><a href="editor.html?v=smile" class="pill">편집기 열기 ↗</a></nav></header>
+<main id="home"><section class="hero"><div class="heroIn">
+<div class="intro"><div class="kicker">3D 인테리어 스튜디오</div><h1>가구를 옮기기 전,<br><span>먼저 놓아봐요.</span></h1><p>우리 집 크기에 맞춰 벽을 그리고<br>가구와 소품 81종으로 내 공간을 꾸며 보세요.</p><div class="row"><a href="editor.html?v=smile" class="pill">3D로 방 꾸미기　↗</a><b>가입 없이 시작</b></div></div>
+<div class="demo"><div class="bar">나의 미니 거실<button id="shuffle">↻ 배치 바꾸기</button></div>
+<div class="board"><div class="rug"></div><button aria-label="초록 소파" class="pop" style="width:57%;left:39%;top:34%"></button><button class="pop p1" aria-label="핑크 조명" style="width:23%;left:75%;top:26%"></button><button class="pop p2" aria-label="파란 의자" style="width:36%;left:73%;top:69%"></button><button class="pop p3" aria-label="꽃병" style="width:23%;left:25%;top:69%"></button></div>
+<small>가구를 직접 끌어 보세요. 이곳은 배치 연습용이에요.</small></div></div></section>
+<section class="wrap" id="ideas"><div class="kicker">01　/　활용 아이디어</div><h2>어떤 고민이 있나요?</h2>
+<div class="choose"><div class="choices"><button aria-pressed="true" style="--tint:var(--mint)"><b>01</b>새 소파가 들어갈까?</button><button aria-pressed="false" style="--tint:var(--sky)"><b>02</b>작업 공간이 필요해요</button><button aria-pressed="false" style="--tint:var(--pink)"><b>03</b>저녁엔 어떤 느낌일까?</button><button aria-pressed="false" style="--tint:var(--lilac)"><b>04</b>소품만 바꿔 볼까?</button></div>
+<div class="answer" aria-live="polite"><i class="pop" aria-hidden="true"></i><h3>소파 앞을 지날 수 있을까요?</h3><p>먼저 거실에 소파를 놓고 테이블을 조금씩 밀어 보세요. 현관에서 주방까지 이어지는 길을 위에서 살펴보면 넓게 비워 둘 곳이 보여요.</p></div></div></section>
+<section id="compare"><div class="try"><div class="compareCopy"><div class="kicker">02　/　4.8 × 3.6 m</div>
 <h2>같은 거실도<br>소파 방향에 따라<br>달라져요.</h2>
 <p>창가를 넓게 쓰고 싶나요? 아니면 거실을 가로지르는 길을 비워 두고 싶나요? 두 가지 배치를 번갈아 보세요.</p>
 <div class="switch"><button aria-pressed="true">A 창가 배치</button><button aria-pressed="false">B 벽면 배치</button></div>
 <p id="result" aria-live="polite">소파를 창 아래에 두면 입구에서 주방으로 곧장 갈 수 있어요. 대신 창문을 열 때 소파 뒤로 손을 뻗어야 해요.</p>
-<a class="pill" href="editor.html?v=materials1">내 방에서 해보기　↗</a></div>
+<a class="pill" href="editor.html?v=smile">내 방에서 해보기　↗</a></div>
 <svg class="floor" viewBox="0 0 500 440" role="img" aria-label="소파 방향과 이동 경로가 바뀌는 거실 예시 평면도">
 <path class="measure" d="M35 36V21m0 7h420m0-7v15M463 54h14m-7 0v315m-7 0h14"/>
 <text x="245" y="21" text-anchor="middle">4.8 m</text><text transform="translate(485 211) rotate(90)" text-anchor="middle">3.6 m</text>
@@ -113,48 +53,41 @@ header{padding:16px 0 40px}header a,.start header a{font-size:21px}.launch{width
 <path d="M110 54H344" stroke="#83cef7" stroke-width="10"/><text x="226" y="82" text-anchor="middle">창문</text>
 <g class="couch" style="--x:0"><rect x="-8" y="-8" width="220" height="86" rx="19" fill="#069d68" stroke="#111" stroke-width="3"/><g fill="#11da8c" stroke="#111" stroke-width="2"><rect x="3" y="7" width="65" height="68" rx="12"/><rect x="69" y="7" width="65" height="68" rx="12"/><rect x="135" y="7" width="65" height="68" rx="12"/></g></g>
 <g class="table"><circle r="42" fill="#ff96c6" stroke="#111" stroke-width="3"/><circle cx="8" cy="-7" r="11" fill="#fff" stroke="#111" stroke-width="2"/></g>
-<g stroke="#111" stroke-width="3" stroke-dasharray="7 7" fill="none"><path class="path" d="M100 376V305H450"/><path class="pathB" d="M100 376Q108 339 165 330T289 305H450"/></g><path d="M443 295l15 10-15 10" stroke="black" stroke-width="3" fill="none"/><text x="106" y="397" text-anchor="middle">입구</text><text x="398" y="290">주방</text></svg></div></section><section class="details" id="guide">
-<div class="mass">ROOM<span> BY </span>ROOM</div>
+<g stroke="#111" stroke-width="3" stroke-dasharray="7 7" fill="none"><path class="path" d="M100 376V305H450"/><path class="pathB" d="M100 376Q108 339 165 330T289 305H450"/></g><path d="M443 295l15 10-15 10" stroke="black" stroke-width="3" fill="none"/><text x="106" y="397" text-anchor="middle">입구</text><text x="398" y="290">주방</text></svg></div></section>
+<section class="details" id="guide">
+
 <div class="pair"><figure class="reveal"><img src="hero.jpg" alt="원목 바닥과 초록 소파가 놓인 거실에서 침실로 이어지는 공간" width="1536" height="1024" style="height:auto" loading="lazy"><small>AI로 만든 인테리어 예시로, 실제 편집 화면과 다릅니다.</small></figure>
-<div class="reveal"><div class="kicker">YOUR FIRST ROOM　 /　 01–03</div><h2>이사 전날까지<br>고민하지 않도록.</h2>
+<div class="reveal"><div class="kicker">03　/　처음 시작하기</div><h2>이사 전날까지<br>고민하지 않도록.</h2>
 <p>침대부터 놓으면 책상 자리가 애매하고, 책상부터 놓으면 옷장이 걱정될 때가 있죠. 지금 쓰는 가구부터 하나씩 놓고, 새로 사야 할 가구를 정해 보세요.</p>
-<a class="pill" href="editor.html?v=materials1">3D 편집기 열기　↗</a></div></div>
+<a class="pill" href="editor.html?v=smile">3D 편집기 열기　↗</a></div></div>
 <div class="steps">
 <article class="reveal"><b class="mass">01</b><h3>방 크기부터 맞춰요</h3><p>가로와 세로를 재고 방 설정에서 미터 단위로 입력하세요. 평면도에서 벽을 이으면 침실과 거실을 나눌 수 있어요. 출입구를 내고 방 사이를 오가는 길을 먼저 살펴보세요.</p></article>
 <article class="reveal"><b class="mass">02</b><h3>큰 가구부터 놓아요</h3><p>침대와 소파를 고르고 끌어서 위치를 잡으세요. 크기와 각도를 바꿔 본 뒤 낮은 벽 보기를 켜면 가려진 공간까지 한눈에 들어옵니다.</p></article>
 <article class="reveal"><b class="mass">03</b><h3>분위기를 비교해요</h3><p>러그와 조명을 더하고 햇살, 흐림, 저녁으로 바꿔 보세요. 마음에 드는 구성을 파일로 저장해 두면 다른 배치를 시도한 뒤에도 다시 열 수 있어요.</p></article>
 </div></section>
-<section class="faq"><h2>시작 전에 궁금한 점</h2>
+<section class="faq" id="faq"><h2>시작 전에 궁금한 점</h2>
 <details><summary>도면이 없어도 쓸 수 있나요?</summary><p>네. 기본 거실의 가구부터 옮겨 보세요. 직접 구성하려면 상단의 빈 방을 누른 뒤 방 설정에서 크기를 정하세요. 빈 방은 기존 가구와 직접 그린 벽을 지우므로, 보관할 배치는 먼저 저장하세요.</p></details>
 <details><summary>실제 가구가 들어가는지 알 수 있나요?</summary><p>Roomly는 가구의 비율과 이동 경로를 눈으로 비교하는 도구예요. 실제 제품과 모델의 크기는 다를 수 있고, 가구가 겹쳐도 배치할 수 있습니다. 구매 전에는 제품 치수와 문이 열리는 범위를 직접 재어 확인하세요.</p></details>
 <details><summary>휴대폰에서도 편집할 수 있나요?</summary><p>왼쪽 위의 ＋ 가구에서 원하는 물건을 고르세요. 가구를 끌면 위치가 바뀌고, 빈 곳을 끌면 시점이 돌아가요. 두 손가락으로 확대해 가까이 볼 수 있습니다.</p></details>
 <details><summary>다른 기기에서 이어서 하려면요?</summary><p>작업은 지금 사용하는 브라우저에 자동 저장돼요. 저장하기를 누르면 JSON 파일이 내려받아집니다. 다른 기기에서 Roomly를 열고 불러오기로 그 파일을 선택하세요.</p></details>
 </section></main>
-<footer><h2 class="mass">MAKE IT<br>YOURS.</h2><i class="pop p2" aria-hidden="true"></i><a class="pill" href="editor.html?v=materials1">내 방 꾸미기 시작　↗</a><nav><a href="#home">맨 위로 ↑</a>　　 © ROOMLY 3D</nav></footer>
+<footer><a href="#home"><img src="logo.svg?v=smile" alt="Roomly"></a><strong>내 방의 첫 배치, 지금 시작해요.</strong><a class="pill" href="editor.html?v=smile">3D 편집기 열기 ↗</a></footer>
 <script>
-const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],stopMotion=matchMedia('(prefers-reduced-motion:reduce)')
-const floor=q('.floor'),result=q('#result'),orig=result.textContent
-all('.switch button').forEach((b,i)=>b.onclick=()=>{floor.classList.toggle('alt',!!i);all('.switch button').forEach(x=>x.setAttribute('aria-pressed',x===b));result.textContent=i?'소파를 옆 벽으로 돌리면 창가가 비어요. 작은 화분을 두기 좋지만, 입구에서 소파 모서리를 돌아가야 해요.':orig})
-const rail=q('.rail'),intro=q('.intro'),track=q('.track'),slides=all('.slide'),wave=q('.wave'),objects=q('.objects'),header=q('header'),icons=all('.art i'),dots=slides.map((el,i)=>{
-let b=document.createElement('button');b.setAttribute('aria-label',el.querySelector('h2').textContent);b.onclick=()=>scrollTo({top:rail.offsetTop+(rail.offsetHeight-rail.firstElementChild.offsetHeight)*i/(slides.length-1),behavior:'smooth'});q('.dots').append(b);return b})
-let request=0,last=-1
-const clamp=x=>Math.min(1,Math.max(0,x))
-function update(){
-request=0
-let y=scrollY,top=rail.offsetTop,height=rail.firstElementChild.offsetHeight
-let p=clamp(y/Math.max(1,intro.offsetHeight-intro.firstElementChild.offsetHeight))
-document.body.classList.toggle('start',stopMotion.matches?y<innerHeight*.6:p<.82)
-if(stopMotion.matches){track.style.transform=objects.style.transform=wave.style.transform='';icons.forEach(i=>i.style.transform='');return}
-wave.style.transform='translateY('+(106-106*clamp((p-.1)/.84))+'%)'
-wave.querySelector('b').style.transform='scale('+(1.7-.7*p)+')'
-objects.style.transform='translateY('+(-p*80)+'px) scale('+(1+p*.3)+') rotate('+(-p*5)+'deg)'
-let t=clamp((y-top)/(rail.offsetHeight-height))*(slides.length-1),idx=Math.round(t)
-track.style.transform='translate3d('+(-t*100)+'vw,0,0)'
-icons.forEach((el,i)=>{let delta=Math.max(-1,Math.min(1,i-t));el.style.transform='translateX('+(-delta*27)+'%) rotate('+(delta*32)+'deg) scale('+(1-Math.abs(delta)*.22)+')'})
-if(idx!==last){last=idx;dots.forEach((b,i)=>b.setAttribute('aria-current',i===idx))}
+const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],board=q('.board'),items=all('.board button')
+let layer=1,layout=0
+function position(m,x,y){let bound=m.offsetWidth/board.clientWidth*45,vert=m.offsetHeight/board.clientHeight*43;m.style.left=Math.min(100-bound,Math.max(bound,x))+'%';m.style.top=Math.min(100-vert,Math.max(vert,y))+'%'}
+for(let m of items){
+let hold
+m.onpointerdown=e=>{m.setPointerCapture(e.pointerId);m.style.zIndex=++layer;m.classList.add('drag');hold={x:e.clientX,y:e.clientY,a:parseFloat(m.style.left),b:parseFloat(m.style.top)}}
+m.onpointermove=e=>{if(!hold)return;position(m,hold.a+100*(e.clientX-hold.x)/board.clientWidth,hold.b+100*(e.clientY-hold.y)/board.clientHeight)}
+m.onlostpointercapture=()=>{hold=null;m.classList.remove('drag')}
+m.onkeydown=e=>{let d={ArrowUp:[0,-4],ArrowDown:[0,4],ArrowLeft:[-4,0],ArrowRight:[4,0]}[e.key];if(d){e.preventDefault();position(m,parseFloat(m.style.left)+d[0],parseFloat(m.style.top)+d[1])}}
 }
-function schedule(){if(!request)request=requestAnimationFrame(update)}
-addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);addEventListener('pageshow',schedule);stopMotion.addEventListener('change',schedule);update()
-let see=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('before');see.unobserve(e.target)}}),{threshold:.05})
-all('.reveal').forEach(el=>{el.classList.add('before');see.observe(el)})
+q('#shuffle').onclick=()=>{let locations=[[[39,34],[75,26],[73,69],[25,69]],[[61,34],[16,31],[27,69],[75,71]],[[42,62],[17,24],[79,39],[49,19]]];layout=(layout+1)%3;items.forEach((m,i)=>{position(m,...locations[layout][i]);m.style.zIndex=locations[layout][i][1]});layer=90}
+let answers=[[0,q('.answer h3').textContent,q('.answer p').textContent],[2,'침실 한쪽을 작은 서재로','책상과 의자를 놓고 파티션으로 침대와 나눠 보세요. 평면도에서 간격을 확인하고 3D로 돌려 보면 창문이 가려지는지도 알 수 있어요.'],[1,'같은 가구도 빛에 따라 달라요','소파 옆에 램프를 놓고 햇살, 흐림, 저녁으로 바꿔 보세요. 벽에 드리우는 그림자와 나무의 색감이 어떻게 변하는지 비교해 보세요.'],[3,'큰 가구는 그대로 두고','같은 소파 앞에 다른 러그를 깔고 창가에 식물을 놓아 보세요. 가구와 소품 81종 중에서 골라 색과 크기를 바꿀 수 있어요.']]
+all('.choices button').forEach((b,i)=>b.onclick=()=>{all('.choices button').forEach(x=>x.setAttribute('aria-pressed',x===b));let [k,title,copy]=answers[i];q('.answer').style.background=b.style.getPropertyValue('--tint');q('.answer i').className='pop p'+k;q('.answer h3').textContent=title;q('.answer p').textContent=copy;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)q('.answer i').animate([{transform:'scale(.78) rotate(-12deg)'},{transform:'none'}],{duration:360,easing:'ease-out'})})
+const result=q('#result'),orig=result.textContent
+all('.switch button').forEach((b,i)=>b.onclick=()=>{q('.floor').classList.toggle('alt',!!i);all('.switch button').forEach(x=>x.setAttribute('aria-pressed',x===b));result.textContent=i?'소파를 옆 벽으로 돌리면 창가가 비어요. 작은 화분을 두기 좋지만, 입구에서 소파 모서리를 돌아가야 해요.':orig})
+let see=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('before');see.unobserve(e.target)}}))
+all('.reveal,.steps article').forEach(el=>{el.classList.add('reveal','before');see.observe(el)})
 </script></body></html>
