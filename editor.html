@@ -215,5 +215,5 @@ $('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObject
 $('openFile').onclick=()=>$('file').click()
 $('file').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!(d.lines??[]).every(l=>[l.a.x,l.a.z,l.b.x,l.b.z].every(Number.isFinite)&&dist(l.a,l.b)>.09)||![d.w,d.d,d.h].every(v=>v>=2&&v<=15)||!d.items.every(o=>cat[o.i]&&[o.x,o.y,o.z,o.r,o.k].every(Number.isFinite)))throw Error();record();D=d;deselect();build()}catch{alert('Roomly 파일을 확인해 주세요.')}e.target.value=''}
 window.onkeydown=e=>{if(e.target.tagName=='INPUT')return;if(e.key=='Escape')tool('');if(e.ctrlKey&&e.key=='z')$('undo').click();if(sel>=0){let b=panel.querySelectorAll('.row button');if(e.key.toLowerCase()=='r')b[0].click();if(e.key=='Delete')b[2].click()}}
-window.onresize=view;if(matchMedia('(max-width:900px)').matches){hint='가구를 끌어 이동 · 빈 곳을 끌어 회전 · 가구를 탭해 편집';hint.textContent=hint}build()
+window.onresize=view;if(matchMedia('(max-width:900px)').matches){hint='가구를 끌어 이동 · 빈 곳을 끌어 회전 · 가구를 탭해 편집';document.getElementById("hint").textContent=hint}build()
 </script></html>
