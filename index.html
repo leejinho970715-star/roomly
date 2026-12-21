@@ -1,216 +1,25 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Roomly — 3D 홈 스튜디오</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#105943">
+<meta name="description" content="벽을 그리고 가구와 소품 81종을 배치해 보세요. 설치 없이 브라우저에서 시작하는 3D 인테리어 편집기 Roomly.">
+<meta property="og:title" content="Roomly | 내 손으로 꾸미는 3D 공간"><meta property="og:locale" content="ko_KR"><meta property="og:type" content="website"><meta property="og:description" content="평면도에 벽을 그리고 가구를 옮기며 나만의 공간을 설계해 보세요.">
+<meta property="og:image" content="https://leejinho970715-star.github.io/roomly/og.jpg"><meta property="og:image:width" content="1734"><meta property="og:image:height" content="907"><meta property="og:image:alt" content="Roomly 거실과 침실 3D 인테리어"><meta name="twitter:card" content="summary_large_image">
+<title>Roomly | 내 손으로 꾸미는 3D 공간</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#233933;font:14px Arial,'Malgun Gothic',sans-serif;background:#edf1ee;overflow:hidden}header,nav,.row{display:flex;align-items:center;gap:8px}header{height:68px;background:white;border-bottom:1px solid #dde4df;padding:0 24px;gap:14px}strong{font:bold 26px Arial;letter-spacing:-1px;color:#116b54}small{color:#75847e}button,input,select{font:inherit;color:inherit;border:1px solid #dde4df;background:white;padding:10px 13px;border-radius:10px;cursor:pointer}button:hover{background:#e3f2eb}button.on,.green{background:#126c56;color:white;border-color:transparent}.green:hover{background:#105843}aside{width:316px;position:absolute;top:68px;bottom:0;background:white;padding:20px;display:flex;flex-direction:column;gap:15px}h3{margin:0;font-size:18px}#chips{display:flex;flex-wrap:wrap;gap:5px}#chips button{padding:7px 11px;border-radius:20px;font-size:13px}#list{overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;scrollbar-width:thin;align-content:start}#list button{background:#f5f6f3;border:1px solid transparent;padding:0 0 12px;font-size:13px}#list button:hover{border-color:#328267}img{width:100%;display:block}main{position:absolute;inset:68px 0 0 316px;background:radial-gradient(#fafaf7,#e4eae6)}canvas{touch-action:none;display:block}nav,article{position:absolute;background:white;padding:6px;border-radius:14px;box-shadow:0 4px 20px #203c3012}nav button{border:none;font-weight:bold}article{right:22px;top:80px;width:245px;padding:18px;max-height:75%;overflow:auto}label{display:flex;justify-content:space-between;align-items:center;margin-top:12px}label input{width:100px;padding:6px;height:34px}article .row{margin-top:14px}article button{padding:9px}#hint{position:absolute;bottom:22px;width:100%;text-align:center;color:#63736d;pointer-events:none;font-size:13px}#title{border:none;font-weight:bold;width:155px}svg{vertical-align:middle}
-
-#overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#tools{display:none;top:82px;left:22px}nav{z-index:2}article{z-index:3}#library{display:none}button{white-space:nowrap}#chips{max-height:132px;overflow:auto}
-@media(max-width:1100px){aside{width:246px;padding:12px}main{left:246px}header{gap:5px;padding:0 10px}button,nav button{padding:10px;font-size:13px}#title{width:104px}#statusText{display:none}#hint{font-size:11px}#chips{max-height:150px}}
-@media(max-width:900px),(max-height:560px){
-#library{display:block}header{height:54px;overflow-x:auto;font-size:0}header button{min-height:40px}strong{font-size:19px;margin-right:auto}strong svg,#title{display:none}aside{display:none;top:54px;z-index:6;width:min(340px,91vw);box-shadow:12px 10px 40px #1233}body.open aside{display:flex}main{inset:54px 0 0}nav{gap:1px;padding:3px}nav button{padding:10px 8px;min-height:40px}main nav:first-of-type{top:8px!important;left:7px!important}main nav:nth-of-type(2){top:8px!important;right:7px!important}#tools{top:61px;left:7px}#hint{bottom:7px;padding:0 10px;line-height:16px}article{top:auto;bottom:8px;right:8px;max-height:42%;width:min(340px,96%);padding:12px}article label{display:inline-flex;width:49%;font-size:12px}label input{width:64px;margin-right:6px}#list{grid-template-columns:repeat(3,1fr)}#chips{flex-wrap:nowrap;overflow:auto;flex-shrink:0}#list button{font-size:11px}aside input{font-size:16px}#chips button{min-height:39px}}
-@media(max-width:540px){header{flex-wrap:wrap;height:94px;justify-content:space-between;gap:1px;padding:4px 7px}header button{padding:7px;font-size:12px}#title{display:block;width:calc(100% - 150px);font-size:16px;padding:5px}main{top:94px}aside{top:94px}nav button{font-size:12px;padding:8px 6px}#hint{font-size:11px}main nav:nth-of-type(3){bottom:44px!important}#tools{max-width:96%;overflow:auto}}
-@media(max-height:560px){#hint{display:none}main nav:nth-of-type(3){bottom:5px!important;left:auto!important;right:5px;transform:none!important}#tools{flex-direction:column}article{max-height:75%}}
-</style>
-<header><button class=green id=library>＋ 가구</button><strong><svg width="34" height="34" viewBox="0 0 34 34"><path fill="#13735b" d="M1 10L16 1 32 10 32 26 22 32 22 16 12 10 12 27 1 21Z"/><path fill="#84c6a6" d="M14 14L20 18V32L14 28Z"/></svg> Roomly</strong>　│<input id=title value="나의 거실" aria-label="프로젝트 이름"><small id=statusText style="margin-right:auto">✓ 자동 저장</small><button id=undo>↶ 실행 취소</button><button id=redo>↷</button><button id=clearAll>빈 방</button><button id=openFile>불러오기</button><input hidden type=file id=file accept=".json"><button class=green id=save>↓ 저장하기</button></header>
-<aside><div class=row><h3>가구 라이브러리</h3><small id=count></small></div><input id=search placeholder="⌕　가구와 소품 검색"><div id=chips></div><div id=list></div></aside>
-<main id=stage><svg id=overlay></svg><nav style="left:22px;top:22px"><button class=on id=three>3D 뷰</button><button id=topView>평면도</button><button id=plan>벽 그리기</button></nav><nav style="right:22px;top:22px"><button id=low>낮은 벽</button><button id=settings>방 설정</button></nav><nav style="bottom:52px;left:50%;transform:translateX(-50%)"><button id=minus>－</button><span id=zoom>100%</span><button id=plus>＋</button>│<button id=home>⌂　기본 시점</button></nav><nav id=tools><button id=pen>그리기</button><button id=cut>선 끊기</button><button id=door>출입구</button><button id=erase>지우기</button><button id=finish class=green>완료</button></nav><div id=hint>가구 드래그로 이동　 ·　 빈 공간 드래그로 회전　 ·　 휠로 확대　 ·　 R 회전　 ·　 Del 삭제</div><article hidden id=panel></article></main>
-<script type=module>
-import * as T from './three.js'
-const $=id=>document.getElementById(id),stage=$('stage'),panel=$('panel'),render=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true}),cv=render.domElement
-stage.prepend(cv)
-const data=[
-['의자','모듈 소파|s|b1c3a1','라운지 체어|s|d58b55|.95','다이닝 체어|c|b88a60','패브릭 스툴|o|e2b867','크림 소파|s|eadac3|1.9','벤치|t|ac7446|1.4|.43','바 스툴|r|516d65|.44|.76'],
-['테이블','원형 테이블|r|bd8856','우드 데스크|t|b78458|1.45|.75','식탁|t|e0ba88|1.8|.75','사이드 테이블|r|426e65|.48|.56','커피 테이블|t|966242','비스트로 테이블|r|eee5cf|.9|.75'],
-['수납','오픈 책장|b|bb895c','낮은 수납장|d|ae794f','옷장|d|dfd6bc|1.4|2','협탁|d|ad794e|.56|.54','와이드 책장|b|80533a|1.6|1.14','주방 하부장|d|819b8e|1.8|.9'],
-['침실','더블 침대|a|92aabe','싱글 침대|a|d59889|1','킹 침대|a|aabb92|2','매트리스|m|ede5d8'],
-['조명','플로어 램프|l|fff0cf','단 스탠드|l|edb065|.34|.58','장식 조명|l|ca8566|.41|1.1'],
-['식물','몬스테라|p|467953','올리브 나무|p|74915a|.75|1.85','미니 화분|p|629350|.32|.42','고무나무|p|325c45|.65|1','테이블 야자|p|689344|.48|.65'],
-['소품','라인 러그|g|e8d5b6','원형 러그|u|bc765a','추상화|f|d87d4b','풍경화|f|669e98|.76|1','창문|w|b9dbe1','도어|h|b58660','전신 거울|h|bfd2d3|.68|1.72','TV|v|293033','도자기 꽃병|j|ce805a','책 더미|k|39796a','쿠션|o|d58464|.38|.18','파티션|h|eee4ce|2|2.4','냉장고|d|c5ceca|.85|1.82','식탁 매트|g|728e87|.6']
-,
-['주방','싱크대|K|95aea4|.9|1','인덕션|K|666866|.7|2','아일랜드|K|b08c68|1.5','전자레인지|A|e2ded1','미니 오븐|A|6d9285','과일 볼|G|c95336|.23','감귤 바구니|G|f1982d|.26','키친 카트|Q|78989a|.76|.84'],
-['욕실','세탁기|W|eeeae1','건조기|W|525e68','욕조|T|f6efe8|1.6','반신욕조|T|98acb6|1.05','세면대|K|d5cbc0|.68|1','욕실 선반|Q|d0a373|.55|1.12'],
-['가전','모니터|M|282a31|.64','와이드 모니터|M|ddd9ca|.91','북쉘프 스피커|P|ad754c|.24|.39','톨보이 스피커|P|414447|.29|1.05','블루투스 스피커|P|98afa8|.17|.24'],
-['패브릭','리넨 커튼|R|efe1c8|1.7|2.35','암막 커튼|R|66758d|2.2|2.4','카페 커튼|R|b5bda1|1.1|1.45','체커 러그|X|a56e53|2.5','체크 발매트|X|638783|.83','체크 카펫|X|9788aa|3.5'],
-['데코','데이지|F|fff9ed|.11|.39','튤립 꽃다발|F|e06b70|.14|.54','노란 들꽃|F|f4bf39|.12|.38','우드 시계|H|faf0df|.22','벽시계|H|84a799|.33','캔들|J|d9a879|.064|.16','필라 캔들|J|f1e3c8|.052|.23','글로브 램프|L|ffc787|3|1.6','구름 조명|L|dfafa1|5|1.8','볼 스탠드|L|f4c581|2|.55','원목 트롤리|Q|ba8258|.92|.82']
-],cat=data.flatMap(([group,...a])=>a.map(x=>{let [name,t,c,w,h]=x.split('|');return {group,name,t,c:'#'+c,w:+w,h:+h}}))
-let wood='#9f6944',white='#fff6e4',dark='#393b36',box=new T.BoxGeometry(),ball=new T.SphereGeometry(1,24,16),tube=new T.CylinderGeometry(1,1,1,40),mats={}
-const roundedCache=new Map()
-function rounded(a,b,d,soft){
-let key=[a,b,d,soft].join()
-if(roundedCache.has(key))return roundedCache.get(key)
-let r=Math.min(a,b,d)* (soft?.28:.09),g=new T.BoxGeometry(1,1,1,8,8,8),p=g.attributes.position,n=g.attributes.normal
-let half=new T.Vector3(a/2-r,b/2-r,d/2-r)
-for(let j=0;j<p.count;j++){
-let v=new T.Vector3(p.getX(j)*a,p.getY(j)*b,p.getZ(j)*d),q=v.clone().clamp(half.clone().negate(),half),u=v.sub(q).normalize()
-q.addScaledVector(u,r);p.setXYZ(j,q.x/a,q.y/b,q.z/d);n.setXYZ(j,u.x*a,u.y*b,u.z*d)}
-roundedCache.set(key,g);return g}
-function texture(fabric){
-let el=document.createElement('canvas');el.width=el.height=256;let ctx=el.getContext('2d');ctx.fillStyle='#faf9f7';ctx.fillRect(0,0,256,256)
-for(let i=0;i<640;i++){let y=Math.random()*256;ctx.strokeStyle='rgba(88,50,16,'+Math.random()*.13+')';ctx.beginPath();ctx.moveTo(0,y);ctx.bezierCurveTo(80,y+5,140,y-4,256,y);ctx.stroke()}
-if(fabric){ctx.fillStyle='#55443320';for(let j=0;j<256;j+=3){ctx.fillRect(j,0,1,256);ctx.fillRect(0,j,256,1)}}
-let map=new T.CanvasTexture(el);map.colorSpace=T.SRGBColorSpace;return map}
-let grain=texture(false),cloth=texture(true)
-function finish(col,t){let soft='saogmu'.includes(t),key=col+t
-return mats[key]??=new T.MeshStandardMaterial({color:col,map:col===wood?grain:soft?cloth:'bdtcrh'.includes(t)?grain:null,roughness:soft?.94:.53})}
-
-
-function model(i,color){
-let {t,c,w,h}=cat[i],G=new T.Group(); c=color||c
-function B(x,y,z,a,b,d,col=c,geo=box){if(geo===box)geo=rounded(a,b,d,'sam'.includes(t));let M=new T.Mesh(geo,finish(col,t));M.position.set(x,y,z);M.scale.set(a,b,d);G.add(M);return M}
-let C=(x,y,z,r,b,col)=>B(x,y,z,r,b,r,col,tube),E=(x,y,z,a,b,d,col)=>B(x,y,z,a,b,d,col,ball),legs=(a,b,d)=>{for(let x of [-a,a])for(let z of [-d,d])C(x,b/2,z,.035,b,wood)}
-switch(t){
-case'K':{
-w||=.66;B(0,.43,0,w,.86,.62);B(0,.88,0,w+.04,.055,.66,white)
-if(h===1){B(0,.92,0,.49,.025,.38,'#85918f');B(0,.94,0,.41,.02,.31,dark);C(0,1.06,-.23,.022,.32,dark);B(0,1.21,-.12,.045,.045,.23,dark)}
-if(h===2){B(0,.925,0,.56,.025,.51,dark);for(let x of [-.14,.14])for(let z of [-.13,.13]){C(x,.943,z,.105,.016,'#808381');C(x,.954,z,.09,.015,dark)}}
-for(let j=0;j<3;j++){B(0,.19+j*.265,.32,w-.03,.253,.035);B(0,.24+j*.265,.35,.23,.028,.05,dark)}break}
-case'W':B(0,.44,0,.62,.88,.59);B(0,.762,.3,.58,.16,.02,'#dddeda');B(.13,.76,.315,.24,.08,.02,dark);for(let [r,z,col] of [[.245,.31,'#788787'],[.205,.34,dark],[.16,.367,'#506170']])C(0,.39,z,r,.04,col).rotation.x=1.57;break
-case'T':B(0,.29,0,w,.58,.73);B(0,.59,0,w-.09,.05,.64,'#a9c0bd');for(let x of [-1,1])B(x*w/2,.616,0,.09,.09,.82,white);for(let z of [-1,1])B(0,.616,z*.37,w,.09,.09,white);C(w*.38,.71,0,.025,.24,dark);break
-case'M':B(0,.08,0,w,.06,.25,dark);C(0,.24,0,.035,.36,dark);B(0,.43,0,w,w*.59,.066);B(0,.43,.038,w-.04,w*.59-.04,.012,'#374c5e');break
-case'P':B(0,h/2,0,w,h,w*.85);for(let y of [.26,.72]){C(0,y*h,w*.44,w*.34,.033,dark).rotation.x=1.57;C(0,y*h,w*.49,w*.19,.032,'#636866').rotation.x=1.57}break
-case'L':C(0,.025,0,.14,.05,dark);C(0,h/2,0,.017,h,dark);for(let j=0;j<w;j++){let a=j*2.4;E(Math.sin(a)*.14,h-j*.13,Math.cos(a)*.14,.135,.135,.135,j%2?white:c);B(Math.sin(a)*.07,h-j*.13,Math.cos(a)*.07,.03,.03,.18,dark).rotation.y=a}break
-case'F':C(0,.07,0,w,.14);for(let j=0;j<9;j++){let a=j*2.4,x=Math.cos(a)*w*.71,z=Math.sin(a)*w*.71,y=h*(.78+.18*Math.cos(j));C(x,y/2,z,.005,y,'#466845');for(let k=0;k<6;k++)E(x+.035*Math.sin(k),y,z+.035*Math.cos(k),.033,.026,.033,j%2?white:c);E(x,y+.02,z,.024,.023,.024,'#efbe51')}break
-case'R':for(let j=0;j<24;j++)B((j-11.5)*w/24,h/2,.032*Math.sin(j*1.57),w/22,h,.075).rotation.y=.37*Math.cos(j*1.57);B(0,h,0,w+.12,.04,.05,wood);break
-case'Q':legs(w/2-.04,h-.04,.18);for(let y of [.13,h/2,h]){B(0,y,0,w,.055,.44);for(let j=0;j<3;j++)C((j-1)*w*.24,y+.1,0,.064,.16,[white,wood,'#536f61'][j])}break
-case'G':C(0,.06,0,w,.12);for(let j=0;j<7;j++)E(.12*Math.sin(j),.14+.045*(j%2),.11*Math.cos(j),.072,.078,.072,j%2?c:'#ecb555');break
-case'J':C(0,h/2,0,w,h);C(0,h,0,w*.86,.016,white);C(0,h+.02,0,.006,.04,dark);E(0,h+.06,0,.014,.037,.014,'#ffb736');break
-case'X':B(0,.012,0,w,.024,w*.67);for(let j=0;j<8;j++)for(let k=0;k<6;k++)if((j+k)%2)B((j-3.5)*w/8,.026,(k-2.5)*w*.67/6,w/8,.004,w*.67/6,white);break
-case'A':B(0,.18,0,.52,.36,.38);B(0,.175,.2,.36,.27,.035,dark);for(let y of [.105,.24])C(.206,y,.212,.04,.04,white).rotation.x=1.57;B(.14,.18,.235,.02,.22,.04,white);break
-case'H':C(0,w,0,w,.06,wood).rotation.x=1.57;C(0,w,.035,w*.91,.02).rotation.x=1.57;for(let j=0;j<12;j++)B(w*.76*Math.sin(j*Math.PI/6),w+w*.76*Math.cos(j*Math.PI/6),.052,.012,.026,.01,dark).rotation.z=-j*Math.PI/6;B(0,w*1.26,.062,.012,w*.55,.01,dark);B(.046,w,.065,.1,.012,.01,dark);break
-
-case's':w||=2.38;legs(w/2-.13,.18,.32);B(0,.26,0,w,.24,.92);B(0,.59,-.38,w,.65,.22);for(let x of [-1,1])B(x*(w/2-.09),.46,0,.18,.56,.94);let n=Math.round(w/.82);for(let j=0;j<n;j++){let a=(w-.38)/n,x=a*(j-(n-1)/2);B(x,.43,.08,a-.015,.18,.74);B(x,.72,-.19,a-.018,.51,.22).rotation.x=-.13}if(n>1)for(let x of [-1,1])B(x*(w/2-.43),.72,.04,.4,.4,.18,x<0?white:'#cf854d').rotation.set(-.25,0,x*.2);break
-case'c':legs(.2,.45,.2);B(0,.46,0,.5,.09,.5);B(0,.71,-.22,.5,.5,.065);break
-case'o':C(0,(h||.42)/2,0,(w||.62)/2,h||.42);break
-case'r':h||=.39;w||=1;C(0,h-.04,0,w/2,.08);C(0,h/2,0,w*.16,h-.04);C(0,.03,0,w*.32,.06);break
-case't':h||=.42;w||=1.2;legs(w/2-.08,h-.05,.25);B(0,h-.035,0,w,.07,.66);break
-case'b':w||=.96;h||=1.9;for(let x of [-1,1])B(x*(w/2-.03),h/2,0,.06,h,.37);for(let j=0;j<=Math.round(h/.38);j++){let y=.04+j*.37;B(0,y,0,w,.055,.37);if(y+.35<h)for(let k=0;k<5;k++)B((j%2?-1:1)*(w/2-.12-k*.071),y+.16,0,.067,.22+k%3*.04,.24,[white,'#536960','#c5814e'][k%3])}break
-case'd':w||=1.7;h||=.66;B(0,h/2,0,w,h,.49);for(let x of [-1,1]){B(x*w/4,h/2,.258,w/2-.016,h-.04,.03);C(x*.07,h*.6,.29,.021,.09,dark)}break
-case'a':w||=1.6;B(0,.2,0,w,.4,2.1,wood);B(0,.55,-1,w,1.1,.1);B(0,.46,0,w,.22,2,white);B(0,.57,.32,w+.03,.17,1.46);for(let x of [-1,1])B(x*w/4,.64,-.7,w*.43,.16,.42,white);break
-case'm':B(0,.14,0,1.5,.28,2);break
-case'l':h||=1.68;C(0,.03,0,.16,.06,dark);C(0,h/2,0,.018,h,dark);C(0,h-.15,0,(w||.52)/2,.31);break
-case'p':h||=1.42;w||=.84;C(0,h*.14,0,w*.23,h*.28,'#e7c9a6');C(0,h*.27,0,w*.235,.045,white);C(0,h*.54,0,.017,h*.57,wood);for(let j=0;j<17;j++){let a=j*2.4;E(Math.sin(a)*w*.21,h*(.44+j*.029),Math.cos(a)*w*.21,w*.12,h*.154,w*.066,j%3?c:'#87ab64').rotation.set(0,a,-.93,'YXZ')}break
-case'g':w||=3;B(0,.012,0,w,.024,w*.68);for(let x of [-1,1])for(let a of [.43,.46])B(x*w*a,.025,0,.023,.003,w*.65,white);break
-case'u':C(0,.012,0,1.1,.025);break
-case'f':w||=1.24;h||=.86;B(0,h/2,0,w,h,.055,wood);B(0,h/2,.03,w-.065,h-.065,.015,white);E(-w*.14,h*.6,.047,h*.21,h*.21,.01);E(w*.11,h*.33,.05,w*.29,h*.16,.012,'#597a68');break
-case'w':B(0,.75,0,2,1.5,.05);for(let x of [-1,0,1]){B(x,.75,.04,.066,1.56,.1,white);B(0,.75+x*.75,.04,2,.065,.1,white)}break
-case'h':if(cat[i].name==='도어'){B(0,1.05,0,.9,2.1,.08);for(let y of [.54,1.54])B(0,y,.05,.72,.85,.03);B(.31,1,.1,.15,.04,.05,dark);break}if(w===.68){B(0,h/2,0,w,h,.08,wood);B(0,h/2,.047,w-.07,h-.07,.02);break}
-case'v':h||=t=='v'?.8:2.1;B(0,h/2,0,w|| (t=='v'?1.4:.9),h,.09);break
-case'j':E(0,.16,0,.14,.17,.14);C(0,.31,0,.065,.16);break
-case'k':for(let j=0;j<3;j++)B(0,.028+j*.055,0,.32,.054,.22,[c,white,wood][j]).rotation.y=j*.18
-}return G}
-
-function scene(){let s=new T.Scene(),l=new T.DirectionalLight(0xfff6e6,2);l.position.set(4,8,5);s.add(new T.HemisphereLight(0xffffff,0xffead5,1.85),l);return s}
-let s=scene(),cam=new T.OrthographicCamera(-1,1,1,-1,.01,100),preview=scene(),group='전체'
-render.setSize(220,164)
-cat.forEach((a,i)=>{let g=model(i),b=new T.Box3().setFromObject(g),size=b.getSize(new T.Vector3());g.position.sub(b.getCenter(new T.Vector3()));preview.add(g);cam.position.set(3,2.4,5);cam.lookAt(0,0,0);cam.zoom=1.34/Math.max(size.x*.85,size.y*1.14,size.z);cam.updateProjectionMatrix();render.render(preview,cam);a.url=cv.toDataURL();preview.remove(g)})
-function gallery(){
-$('chips').replaceChildren();$('list').replaceChildren()
-for(let v of ['전체',...data.map(a=>a[0])]){let b=document.createElement('button');b.textContent=v;b.className=v==group?'on':'';b.onclick=()=>{group=v;gallery()};$('chips').append(b)}
-cat.forEach((a,i)=>{if((group=='전체'||group==a.group)&&a.name.includes($('search').value.trim())){let b=document.createElement('button');b.innerHTML='<img src="'+a.url+'">'+a.name;b.onclick=()=>{document.body.classList.remove('open');if(mode)tool('');record();let t=a.t;D.items.push({i,x:0,z:'fwhvRH'.includes(t)?-D.d/2+.09:0,y:'fwvH'.includes(t)?1:0,r:0,k:1});sel=D.items.length-1;build();edit()};$('list').append(b)}});$('count').textContent=$('list').children.length+'종';$('list').scrollTop=0}
-$('search').oninput=gallery;gallery()
-let D=JSON.parse(localStorage.roomly1||'null')||{name:'나의 거실',w:6,d:4.8,h:2.8,wall:'#eee7d9',floor:'#d7b58d',items:[]},sel=-1,objects=[],walls=[],room=new T.Group(),past=[],future=[],az=.62,el=.57,Z=1,flat=false
-if(!localStorage.roomly1)for(let [name,x,z,r=0,y=0] of [['라인 러그',-.28,.32],['모듈 소파',-.42,-1.42],['원형 테이블',-.32,.16,0,.03],['책 더미',-.45,.2,0,.42],['도자기 꽃병',-.1,.05,0,.42],['라운지 체어',1.55,.6,-57],['몬스테라',2.35,-1.65],['플로어 램프',-1.99,-1.67],['오픈 책장',-2.74,-1.66,90],['낮은 수납장',-2.69,.55,90],['미니 화분',-2.66,1.07,0,.66],['추상화',-.45,-2.33,0,1.33],['창문',-2.92,.53,90,.95],['패브릭 스툴',-1.45,1.16]])D.items.push({i:cat.findIndex(a=>a.name==name),x,z,r,y,k:1})
-s.add(room)
-let mark=new T.BoxHelper(new T.Object3D(),0x009675);s.add(mark)
-let mode='',anchor=null,hover=null,short=false,parts=[],hint=$('hint').textContent
-const overlay=$('overlay'),dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
-function near(p,{a,b}){
-let t=Math.max(0,Math.min(1,((p.x-a.x)*(b.x-a.x)+(p.z-a.z)*(b.z-a.z))/dist(a,b)**2))
-return {x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t}}
-function snap(e){
-let q=point(e),p={x:Math.round(q.x*10)/10,z:Math.round(q.z*10)/10};clamp(p)
-for(let [k,m] of [['x',D.w/2],['z',D.d/2]])if(Math.abs(Math.abs(p[k])-m)<.09)p[k]=Math.sign(p[k])*m
-if(anchor&&e.shiftKey){let k=Math.abs(p.x-anchor.x)<Math.abs(p.z-anchor.z)?'x':'z';p[k]=anchor[k]}
-for(let {a,b} of D.lines)for(let v of [a,b])if(dist(v,p)<.13)return v
-for(let l of D.lines){let v=near(p,l);if(dist(v,p)<.06)return v}
-return p}
-function tool(m){
-mode=m;anchor=hover=null;deselect()
-if(m){flat=true;Z=1}
-$('tools').style.display=m?'flex':'none'
-for(let id of ['pen','door','erase'])$(id).className=m===id?'on':''
-$('plan').className=m?'on':'';cv.style.cursor=m?'crosshair':'default'
-$('hint').textContent=m==='pen'?'점을 이어 벽 그리기 · 선 끊기로 새 벽 시작 · 10cm 단위':m==='door'?'1.1m 이상인 벽을 클릭하면 중앙에 출입구가 생깁니다. 다시 클릭하면 닫힙니다.':m?'지울 벽을 클릭하세요':hint
-view()}
-for(let id of ['pen','door','erase'])$(id).onclick=()=>tool(id)
-$('plan').onclick=()=>tool(mode?'':'pen');$('finish').onclick=()=>tool('')
-$('cut').onclick=()=>{anchor=hover=null;paint()}
-$('low').onclick=()=>{short=!short;$('low').className=short?'on':'';view()}
-cv.oncontextmenu=e=>{e.preventDefault();anchor=hover=null;paint()}
-function stroke(e){
-let p=snap(e)
-if(mode==='pen'){
-if(anchor&&dist(p,anchor)>.09){
-let a=anchor,b=p
-if(!D.lines.some(l=>dist(a,l.a)+dist(b,l.b)<.02||dist(a,l.b)+dist(b,l.a)<.02)){record();D.lines.push({a,b});build()}}
-anchor=p
-}else{
-let j=D.lines.findIndex(l=>dist(near(p,l),p)<.16)
-if(j>=0){let l=D.lines[j];if(mode==='door'&&dist(l.a,l.b)<1.1)return;record();if(mode==='door')l.door=!l.door;else D.lines.splice(j,1);build()}}
-hover=p;paint()}
-function paint(){
-if(!flat){overlay.innerHTML='';return}
-let k=stage.clientWidth/(2*cam.right),X=x=>stage.clientWidth/2+x*k,Y=z=>stage.clientHeight/2+z*k
-let line=(a,b,col,w)=>'<line x1="'+X(a.x)+'" y1="'+Y(a.z)+'" x2="'+X(b.x)+'" y2="'+Y(b.z)+'" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round"/>'
-let dot=p=>'<circle cx="'+X(p.x)+'" cy="'+Y(p.z)+'" r="4" fill="white" stroke="#08775a" stroke-width="2"/>'
-let txt='',u=D.w/2,v=D.d/2
-if(mode){
-for(let x=Math.ceil(-u*2)/2;x<=u;x+=.5)txt+=line({x,z:-v},{x,z:v},'#40351f33',1)
-for(let z=Math.ceil(-v*2)/2;z<=v;z+=.5)txt+=line({x:-u,z},{x:u,z},'#40351f33',1)
-txt+='<rect x="'+X(-u)+'" y="'+Y(-v)+'" width="'+D.w*k+'" height="'+D.d*k+'" fill="none" stroke="#38665a" stroke-width="2"/>'}
-function segment({a,b,door},active){
-let len=dist(a,b),col=active?'#009569':'#233e38',w=Math.max(4,k*.11)
-if(door){let f=t=>({x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t});txt+=line(a,f(.5-.45/len),col,w)+line(f(.5+.45/len),b,col,w)}
-else txt+=line(a,b,col,w)
-if(mode){txt+=dot(a)+dot(b)
-if(len*k>44||active){let x=X((a.x+b.x)/2),y=Y((a.z+b.z)/2)-16;txt+='<rect x="'+(x-27)+'" y="'+(y-12)+'" width="54" height="21" rx="6" fill="'+col+'"/><text x="'+x+'" y="'+(y+3)+'" fill="white" text-anchor="middle" font-size="12">'+len.toFixed(2)+' m</text>'}}}
-D.lines.forEach(l=>segment(l,false));if(mode&&hover){if(anchor&&dist(anchor,hover)>.01)segment({a:anchor,b:hover},true);else txt+=dot(hover)}
-overlay.innerHTML=txt}
-function partitions(slab){
-parts=[]
-for(let {a,b,door} of D.lines){
-let len=dist(a,b),angle=-Math.atan2(b.z-a.z,b.x-a.x),group=new T.Group();room.add(group);parts.push(group)
-group.position.set((a.x+b.x)/2,0,(a.z+b.z)/2);group.rotation.y=angle
-function piece(x,y,w,h,d,c){let mesh=slab(x,y,0,w,h,d,c);group.add(mesh)}
-function side(x,w){piece(x,D.h/2,w,D.h,.115,D.wall);piece(x,.05,w,.1,.14,white);piece(x,D.h,w,.018,.12,'#82786a')}
-if(door&&len>=1.1){let h=Math.min(2.12,D.h-.05);for(let sign of [-1,1]){side(sign*(len+.9)/4,(len-.9)/2+.03);piece(sign*.45,h/2,.055,h,.16,wood)}piece(0,(D.h+h)/2,.9,D.h-h,.115,D.wall);piece(0,h,.96,.065,.16,wood)}
-else side(0,len+.07)}}
-
-
-$('library').onclick=()=>{tool('');document.body.classList.toggle('open')}
-stage.addEventListener('pointerdown',()=>document.body.classList.remove('open'),true)
-function record(){past.push(JSON.stringify(D));future=[]}
-function save(){localStorage.roomly1=JSON.stringify(D);$('title').value=D.name;$('undo').disabled=!past.length;$('redo').disabled=!future.length}
-function historyMove(a,b){if(a.length){b.push(JSON.stringify(D));D=JSON.parse(a.pop());sel=-1;panel.hidden=true;build()}}
-$('undo').onclick=()=>historyMove(past,future);$('redo').onclick=()=>historyMove(future,past)
-function draw(){mark.visible=!!objects[sel];if(mark.visible)mark.setFromObject(objects[sel]);render.render(s,cam)}
-function view(){let a=stage.clientWidth,b=stage.clientHeight,L=Math.max(D.w,D.d)*(flat?.73:.78)/Z;if(cv.clientWidth!==a||cv.clientHeight!==b){render.setPixelRatio(Math.min(devicePixelRatio,2));render.setSize(a,b)}cam.zoom=1;cam.left=-L*Math.max(1,a/b);cam.right=-cam.left;cam.top=L*Math.max(1,b/a);cam.bottom=-cam.top;cam.updateProjectionMatrix();let target=new T.Vector3(0,flat?0:D.h*.32,0);cam.position.copy(target).add(flat?new T.Vector3(0,20,.001):new T.Vector3(Math.sin(az)*Math.cos(el),Math.sin(el),Math.cos(az)*Math.cos(el)).multiplyScalar(20));cam.lookAt(target);for(let g of parts){g.visible=!flat;g.scale.y=short?.22:1}paint();walls.forEach((m,i)=>m.visible=!flat&&(i?Math.sin(az):Math.cos(az))>0);$('zoom').textContent=Math.round(Z*100)+'%';$('three').className=flat?'':'on';$('topView').className=flat?'on':'';draw()}
-function place(o,i){let g=objects[i];g.position.set(o.x,o.y,o.z);g.rotation.y=o.r*Math.PI/180;g.scale.setScalar(o.k)}
-function build(){anchor=hover=null;D.lines??=[];room.clear();let {w,d,h,wall,floor}=D
-function slab(x,y,z,a,b,c,color){let m=new T.Mesh(box,mats[color]??=new T.MeshStandardMaterial({color}));m.scale.set(a,b,c);m.position.set(x,y,z);room.add(m);return m}
-slab(0,-.13,0,w+.16,.22,d+.16,wood)
-let n=Math.ceil(d/.22);for(let j=0;j<n;j++)slab(0,-.011,(j+.5)*d/n-d/2,w,.022,d/n-.005,'#'+new T.Color(floor).multiplyScalar(.88+.04*(j*7%6)).getHexString())
-walls=[slab(0,h/2,-d/2-.06,w+.24,h,.12,wall),slab(-w/2-.06,h/2,0,.12,h,d,wall)]
-partitions(slab);objects=D.items.map(o=>{let g=model(o.i,o.c);room.add(g);let b=new T.Box3().setFromObject(g),v=b.getSize(new T.Vector3());if(!'fwghuv'.includes(cat[o.i].t)){let shadow=new T.Mesh(tube,mats.shadow??=new T.MeshBasicMaterial({color:0x492c11,transparent:true,opacity:.105}));shadow.scale.set(v.x*.61,.002,v.z*.63);shadow.position.y=.006;g.add(shadow)}return g});D.items.forEach(place);save();view()}
-function edit(){panel.hidden=false;let o=D.items[sel],p=o||D;panel.innerHTML='<button style="float:right;padding:2px 6px;border:none" id=close>✕</button><h3>'+(o?cat[o.i].name:'방 설정')+'</h3>'
-for(let [key,name,min,max] of o?[['c','색상'],['k','크기 배율',.1,5],['r','회전 °',-360,360],['y','바닥에서 높이 m',0,6],['x','좌우 m',-10,10],['z','앞뒤 m',-10,10]]:[['w','가로 m',2,15],['d','세로 m',2,15],['h','천장 높이 m',2,6],['wall','벽 색상'],['floor','원목 색상']]){
-let l=document.createElement('label'),a=document.createElement('input');l.textContent=name;a.type=min==null?'color':'number';a.step=key=='r'?15:.05;a.value=p[key]??cat[o.i].c;a.onchange=()=>{record();p[key]=min==null?a.value:Math.max(min,Math.min(max,+a.value));a.value=p[key];if(!o){D.items.forEach(clamp);for(let l of D.lines){clamp(l.a);clamp(l.b)}D.lines=D.lines.filter(l=>dist(l.a,l.b)>.09)};build()};l.append(a);panel.append(l)}
-$('close').onclick=deselect
-if(o){let row=document.createElement('div');row.className='row';panel.append(row);for(let [name,f] of [['↻ 45°',()=>o.r=(o.r+45)%360],['복제',()=>{sel=D.items.push({...o,x:o.x+.3,z:o.z+.3})-1;clamp(D.items[sel])}],['삭제',()=>{D.items.splice(sel,1);deselect()}]]){let b=document.createElement('button');b.textContent=name;b.onclick=()=>{record();f();build();if(sel>=0)edit()};row.append(b)}}}
-function clamp(o){for(let [k,m] of [['x',D.w/2],['z',D.d/2]])o[k]=Math.round(Math.min(m,Math.max(-m,o[k]))*100)/100}
-function deselect(){sel=-1;panel.hidden=true;draw()}
-$('settings').onclick=()=>{tool('');deselect();edit()}
-let ray=new T.Raycaster(),drag
-function point(e){let b=cv.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-b.left)*2/b.width-1,1-(e.clientY-b.top)*2/b.height),cam);return ray.ray.intersectPlane(new T.Plane(new T.Vector3(0,1,0),0),new T.Vector3())}
-cv.onpointerdown=e=>{if(mode){if(e.button===0)stroke(e);return}cv.setPointerCapture(e.pointerId);let p=point(e),hit=ray.intersectObjects(objects,true).find(h=>h.object.material!==mats.shadow);sel=hit?objects.indexOf(hit.object.parent):-1;let o=D.items[sel];drag={p,x:e.clientX,y:e.clientY,az,el,o,start:{...o}};if(o)edit();else deselect();draw()}
-cv.onpointermove=e=>{if(mode){hover=snap(e);paint();return}if(!drag)return;let {p,x,y,o,start}=drag,dx=e.clientX-x,dy=e.clientY-y;if(!drag.moved&&Math.hypot(dx,dy)<4)return;if(o){if(!drag.moved)record();let delta=point(e).sub(p);o.x=start.x+delta.x;o.z=start.z+delta.z;clamp(o);place(o,sel);draw()}else if(!flat){az=drag.az-dx*.008;el=Math.max(.15,Math.min(1.54,drag.el+dy*.008));view()}drag.moved=true}
-cv.onlostpointercapture=()=>{if(drag?.o){save();edit()}drag=null}
-function zoom(f){Z=Math.max(.4,Math.min(4,Z*f));view()}
-cv.onwheel=e=>zoom(e.deltaY>0?.9:1.11);$('plus').onclick=()=>zoom(1.1);$('minus').onclick=()=>zoom(1/1.1);$('home').onclick=()=>{tool('');az=.62;el=.57;flat=false;Z=1;view()};$('three').onclick=()=>{tool('');flat=false;view()};$('topView').onclick=()=>{tool('');flat=true;view()}
-$('clearAll').onclick=()=>{record();D.items=[];D.lines=[];deselect();build()}
-$('title').onchange=e=>{record();D.name=e.target.value;save()}
-$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)]));a.download=D.name+'.json';a.click()}
-$('openFile').onclick=()=>$('file').click()
-$('file').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(!(d.lines??[]).every(l=>[l.a.x,l.a.z,l.b.x,l.b.z].every(Number.isFinite)&&dist(l.a,l.b)>.09)||![d.w,d.d,d.h].every(v=>v>=2&&v<=15)||!d.items.every(o=>cat[o.i]&&[o.x,o.y,o.z,o.r,o.k].every(Number.isFinite)))throw Error();record();D=d;deselect();build()}catch{alert('Roomly 파일을 확인해 주세요.')}e.target.value=''}
-window.onkeydown=e=>{if(e.target.tagName=='INPUT')return;if(e.key=='Escape')tool('');if(e.ctrlKey&&e.key=='z')$('undo').click();if(sel>=0){let b=panel.querySelectorAll('.row button');if(e.key.toLowerCase()=='r')b[0].click();if(e.key=='Delete')b[2].click()}}
-window.onresize=view;if(matchMedia('(max-width:900px)').matches){hint='가구를 끌어 이동 · 빈 곳을 끌어 회전 · 가구를 탭해 편집';hint.textContent=hint}build()
-</script></html>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fcfaf5;color:#173c31;font:16px Arial,'Malgun Gothic',sans-serif;word-break:keep-all}a{text-decoration:none;color:inherit}header,footer,.row,.brand,nav{display:flex;align-items:center}header,footer{justify-content:space-between;padding:22px 0}main,header,footer{width:min(90%,1480px);margin:auto}.brand{gap:9px;font:bold 29px Arial;letter-spacing:-1.6px}.brand img{width:36px}nav{gap:34px;font-weight:bold;font-size:14px}.go{background:#105943;color:white;display:inline-flex;align-items:center;justify-content:center;gap:24px;border-radius:40px;padding:17px 25px;font-weight:bold;transition:background .2s}.go:hover{background:#277758}.go span{font-size:21px}nav .go{padding:12px 20px;gap:12px}
+.hero{display:grid;grid-template-columns:39% 61%;align-items:center;padding:4vw 0 6vw}.copy{padding:24px 0}b{color:#457561;letter-spacing:2px;font-size:12px}h1{font-size:clamp(35px,4.5vw,78px);letter-spacing:-.075em;line-height:1.19;margin:24px 0}p{line-height:1.8;color:#58675f;letter-spacing:-.035em;margin:0 0 30px}.copy p{font-size:clamp(15px,1.24vw,21px)}figure{margin:0;position:relative}#scene{border-radius:26px;overflow:hidden;aspect-ratio:1.36;background:#efdecb}#scene img{width:100%;height:100%;object-fit:cover;transition:transform .65s;display:block}figcaption{position:absolute;right:12px;bottom:12px;color:#fff;background:#30281591;font-size:11px;border-radius:20px;padding:7px 10px}.row{gap:4px;position:absolute;top:16px;left:16px;background:#fffffff2;padding:4px;border-radius:30px}button{border:0;background:none;border-radius:30px;color:#204538;font:600 13px Arial;cursor:pointer;padding:10px 16px}button[aria-pressed=true]{color:white;background:#165b45}section+section{padding:54px 0;border-top:1px solid #d7dbd3}h2{font-size:clamp(26px,3vw,48px);letter-spacing:-.065em;margin:0 0 36px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6%}h3{font-size:22px;letter-spacing:-.05em;margin:14px 0 10px}.steps svg{width:48px;display:block;margin-bottom:22px;stroke:#17604a;fill:#e1ecd9;stroke-width:1.7;stroke-linejoin:round}.steps p{margin:0}details{border-bottom:1px solid #d7dbd3;padding:20px 0}summary{font-weight:bold;cursor:pointer}details p{margin:15px 0 0}footer{padding-bottom:50px}
+@media(max-width:900px){.hero{grid-template-columns:1fr;text-align:center;gap:26px}.copy{padding:14px 0 0}.copy p{margin:15px 0 20px}h1{font-size:clamp(36px,7vw,54px);margin:15px 0}.steps{gap:24px}.steps p{font-size:14px}#scene{aspect-ratio:1.55}.brand{font-size:23px}.brand img{width:30px}nav{gap:14px}}
+@media(max-width:630px){nav>a:not(.go){display:none}header{padding:16px 0}.hero{padding-bottom:36px}.steps{grid-template-columns:1fr}.steps svg{float:left;margin:0 14px 20px 0;width:40px}h3{font-size:19px;margin:0 0 6px}.steps p{margin-left:54px}section+section{padding:32px 0}button{padding:8px 11px}.row{position:static;justify-content:center;width:fit-content;margin:0 auto 10px;background:#edece4}figcaption{font-size:10px;bottom:6px;right:7px}.go{padding:13px 19px}#scene{border-radius:16px;aspect-ratio:1.48}footer .go{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><a class="brand" href="./"><img src="logo.svg" alt="">Roomly</a><nav><a href="#features">주요 기능</a><a href="#help">자주 묻는 질문</a><a class="go" href="editor.html">편집기 열기 ↗</a></nav></header>
+<main><section class="hero"><div class="copy"><b>3D INTERIOR STUDIO</b><h1>상상했던 집을<br>직접 그려보세요</h1><p>벽을 그려 방을 나누고 가구를 옮겨 보세요.<br>우리 집에 어울리는 배치를 3D로 확인하세요.</p><a class="go" href="editor.html">내 공간 꾸미기 <span>→</span></a></div>
+<figure><div class="row" role="group" aria-label="이미지 확대 영역"><button aria-pressed="true">전체</button><button aria-pressed="false">거실</button><button aria-pressed="false">침실</button></div><div id="scene"><img src="hero.jpg" alt="원목 바닥과 올리브색 소파가 있는 거실, 아치형 통로로 연결된 침실"></div><figcaption>AI로 만든 인테리어 예시</figcaption></figure></section>
+<section id="features"><h2>평면도부터 작은 소품까지</h2><div class="steps">
+<div><svg viewBox="0 0 48 48"><path d="M5 5h38v38H5zM25 5v16H5m20 12v10M33 21h10"/><path d="M25 21v10q10 0 10-10z" fill="white"/></svg><h3>벽을 그려 방 나누기</h3><p>방의 치수를 정하고 평면도에 벽을 그리세요. 벽을 선택해 출입구도 낼 수 있어요.</p></div>
+<div><svg viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="22" rx="5"/><path d="M4 23q5-6 10 0v5h20v-5q5-6 10 0v14H4zM9 37v5m30-5v5M24 10v18"/></svg><h3>가구와 소품 81종</h3><p>소파와 침대부터 커튼과 꽃병까지. 색상, 크기, 높이를 바꿔 원하는 조합을 찾아보세요.</p></div>
+<div><svg viewBox="0 0 48 48"><path d="m24 3 19 11v21L24 46 5 35V14zM5 14l19 11 19-11M24 25v21"/></svg><h3>여러 각도에서 살펴보기</h3><p>빈 곳을 드래그해 시점을 돌려 보세요. 낮은 벽 보기를 켜면 벽 뒤에 가려진 가구도 보여요.</p></div></div></section>
+<section id="help"><h2>자주 묻는 질문</h2>
+<details><summary>처음부터 빈 방으로 시작하려면 어떻게 하나요?</summary><p>편집기 상단에서 빈 방을 누르면 현재 가구와 직접 그린 벽이 사라집니다. 기존 배치를 남기려면 먼저 저장하기로 파일을 받아 두세요.</p></details>
+<details><summary>다른 기기에서 이어서 작업할 수 있나요?</summary><p>자동 저장은 현재 브라우저에만 적용됩니다. 저장하기로 JSON 파일을 내려받고 다른 기기의 편집기에서 불러오세요.</p></details>
+<details><summary>편집 결과가 위 사진처럼 나오나요?</summary><p>위 이미지는 스타일을 보여주는 연출 예시입니다. 편집기에서는 배치와 크기를 빠르게 비교할 수 있는 간소화된 3D 모델을 사용합니다.</p></details></section></main>
+<footer><a class="brand" href="./"><img src="logo.svg" alt="">Roomly</a><a class="go" href="editor.html">편집기 열기 ↗</a></footer>
+<script>const image=document.querySelector('#scene img'),buttons=document.querySelectorAll('button');buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(x=>x.setAttribute('aria-pressed',x===b));image.style.transform=['none','scale(1.85) translate(21%,-10%)','scale(1.95) translate(-23%,4%)'][i]})</script></body></html>
