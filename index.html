@@ -249,29 +249,31 @@ addEventListener('scroll',moveFX,{passive:true});addEventListener('resize',moveF
 #quickRoom button:hover,#guideBook button:hover{transform:translateY(-3px);background:#ffb9da}
 #quickRoom svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #quickRoom [hidden]{display:none}
+#guideBook[open]{display:flex;flex-direction:column;overflow:hidden;max-height:82vh;max-height:82dvh}
+#guideBody{min-height:0;overflow:auto;overscroll-behavior:contain;isolation:isolate}
 #guideBook{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(520px,92vw);max-height:82dvh;border:2px solid #151515;border-radius:24px;padding:0;color:#151515;background:#fffdf6;box-shadow:6px 6px #111;overscroll-behavior:contain;font:16px/1.65 system-ui;letter-spacing:-.03em;word-break:keep-all;text-align:left}
 #guideBook::backdrop{background:#1118}
 body:has(#guideBook[open]){overflow:hidden}
-#guideBook form{display:flex;align-items:center;justify-content:space-between;background:#ffdd31;border-bottom:2px solid;padding:16px 20px;font-size:21px;font-weight:900;position:sticky;top:0;margin:0}
+#guideBook form{display:flex;align-items:center;justify-content:space-between;background:#ffdd31;border-bottom:2px solid;padding:16px 20px;font-size:21px;font-weight:900;flex:none;margin:0;z-index:1}
 #guideBook button{width:34px;height:34px;font-size:22px;box-shadow:2px 2px #111}
 #guideBook details{margin:0 20px;padding:15px 0;border-bottom:1px solid #ddd8cc}
-#guideBook summary{cursor:pointer;font-weight:800}
+#guideBook summary{font-size:17px;cursor:pointer;font-weight:800}
 #guideBook details div{margin-top:9px;font-size:15px;color:#434239}
 #guideBook details:last-of-type{border:none;margin-bottom:10px}
 #guideBook a{display:block;margin:0 20px 22px;background:#b0e7bb;border:2px solid;border-radius:30px;text-align:center;color:inherit;font-weight:800;padding:10px}
 @media(max-width:760px),(max-height:550px){#quickRoom button{width:50px;height:50px;font-size:10px;gap:1px;box-shadow:2px 2px #111}#quickRoom svg{width:20px;height:20px}}
 
 </style><div id="quickRoom" role="group" aria-label="퀵메뉴"><button aria-label="사용 매뉴얼" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg>매뉴얼</button><button title="페이지 맨 위로" aria-label="페이지 맨 위로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12L12 5L19 12M12 5V21"/></svg>TOP</button></div>
-<dialog id="guideBook" aria-label="Roomly 사용 매뉴얼"><form method="dialog">Roomly 사용 매뉴얼<button aria-label="닫기">×</button></form>
+<dialog id="guideBook" aria-label="Roomly 사용 매뉴얼"><form method="dialog">Roomly 사용 매뉴얼<button aria-label="닫기">×</button></form><div id="guideBody">
 <details open><summary>01　공간 선택하기</summary><div>편집기 상단의 ‘건물 유형’에서 20가지 중 하나를 골라 보세요. 기존 배치를 유지하려면 ‘새 층에 추가’를 선택하세요. ‘현재 층 교체’는 그 층의 벽과 가구를 모두 바꿉니다.</div></details>
 <details><summary>02　방 크기와 벽 설정하기</summary><div>‘방 설정’에서 크기를 조정하세요. ‘벽 그리기’에서 시작점과 끝점을 차례로 눌러 방을 나눕니다. 다른 곳에서 시작하려면 ‘선 끊기’를 누르고 마치면 ‘완료’를 선택하세요.</div></details>
 <details><summary>03　가구와 소품 배치하기</summary><div>라이브러리에서 가구를 검색해 누른 뒤 원하는 자리로 끌어 보세요. 가구를 선택하면 세부 설정이 열립니다. 키보드에서는 R로 회전하고 Delete로 지울 수 있어요.</div></details>
 <details><summary>04　시점과 조명 바꾸기</summary><div>3D 뷰에서 빈 곳을 끌어 회전하고 휠이나 두 손가락으로 확대하세요. 조명 버튼으로 빛을 바꾸고 ‘기본 시점’으로 돌아올 수 있어요.</div></details>
 <details><summary>05　계단으로 층 연결하기</summary><div>‘＋ 층’으로 최대 8층까지 만들 수 있어요. 아래층에서 ‘계단’을 눌러 계단을 배치하고 위층에서 위치를 확인하세요. ‘전체 보기’로 층별 구조를 함께 살펴보세요.</div></details>
 <details><summary>06　저장하고 다시 열기</summary><div>작업은 현재 브라우저에 자동 저장됩니다. 다른 기기에서 이어서 작업하려면 ‘저장하기’로 파일을 내려받고 ‘불러오기’로 여세요. 편집기의 TOP은 가구 목록 맨 위로 이동합니다.</div></details>
-<a href="editor.html?v=quick">3D 편집기 시작하기 ↗</a></dialog>
+<a href="editor.html?v=quick">3D 편집기 시작하기 ↗</a></div></dialog>
 <script>(()=>{const [help,up]=document.querySelectorAll('#quickRoom button'),book=document.getElementById('guideBook')
-help.onclick=()=>{book.showModal();book.scrollTop=0}
+help.onclick=()=>{book.showModal();document.getElementById("guideBody").scrollTop=0}
 book.onclick=e=>{if(e.target===book){let r=book.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)book.close()}}
 const dest=window
 up.onclick=()=>{dest.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
