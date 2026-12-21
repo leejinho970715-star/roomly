@@ -30,17 +30,36 @@ footer{background:var(--y);padding:6vw 5vw;display:flex;align-items:center;justi
 @media(max-width:1000px){.heroIn{gap:2vw}h1{font-size:5.2vw}.hero .row{font-size:13px}.hero .pill{font-size:15px;padding:15px 18px}.bar{padding:11px}.demo small{font-size:12px}.choices button{padding:16px 12px;gap:9px}.try{grid-template-columns:1fr 1fr}.switch button{padding:12px}}
 @media(max-width:760px){nav{height:64px}nav .row{display:none}nav img{width:126px}nav .pill{padding:11px 16px;font-size:13px}.heroIn,.try,.choose,.pair,.steps{grid-template-columns:1fr;gap:32px}.heroIn{padding:39px 0 49px;min-height:0}.intro{text-align:center}.intro .row{justify-content:center}.intro .kicker{font-size:12px;margin-bottom:15px;padding:6px 11px}h1{font-size:clamp(35px,9.4vw,59px)}.hero p{margin:20px 0;font-size:15px}.demo{width:96%;margin:auto;transform:rotate(1deg);border-radius:18px;box-shadow:4px 5px #111}.bar{font-size:13px;padding:8px 12px}.bar button{padding:6px 10px}.choices{grid-template-columns:1fr 1fr;gap:8px}.choices button{font-size:14px;padding:13px 8px;justify-content:center}.choices button:after,.choices b{display:none}.answer{padding:20px}.answer i{width:53%}.answer p{min-height:5em}.choose{margin-top:24px;gap:21px}#compare,.details,.faq{padding-block:58px}.compareCopy{display:contents}.try{gap:16px}.try .kicker,.try p{margin:0}.try .floor{order:2}.switch{order:1}.switch button{flex:1}.try #result{order:3;margin-top:10px}.try .pill{order:4}.steps{margin-top:54px}.steps b{margin-bottom:12px}.steps p{min-height:0}.faq{padding-inline:5vw}footer{padding:48px 15px;flex-direction:column}footer img{width:120px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.before{opacity:1;transform:none}}
-</style></head><body>
+#ideas{width:100%;max-width:none;padding:0;margin:0;scroll-margin-top:var(--nav);height:calc(480svh - var(--nav));background:#fffdf6}
+:root{--nav:81px}
+.story{position:sticky;top:var(--nav);height:calc(100svh - var(--nav));min-height:0;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;isolation:isolate}
+.storyTop{width:min(90%,1480px);margin:0 auto;display:flex;align-items:center;gap:20px;padding-top:clamp(16px,3vh,44px)}.storyTop .kicker{margin:0;white-space:nowrap}.storyTop a{font-size:14px;font-weight:bold;white-space:nowrap}.storyTop em{font:bold 14px Arial;white-space:nowrap}.meter{height:3px;background:#1112;flex:1}.meter i{display:block;transform-origin:left;background:#111;height:100%;transform:scaleX(.25)}
+.belt{display:flex;min-height:0;will-change:transform}.scene{flex:0 0 100%;min-width:0;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden}
+.sceneArt{width:100%;flex:1;min-height:0;position:relative;display:grid;place-items:center;isolation:isolate}
+.sceneArt strong{position:absolute;display:flex;font-family:"Arial Black",Arial,sans-serif;font-weight:1000;font-size:min(24vw,32vh);line-height:.91;letter-spacing:-.07em;-webkit-text-stroke:.033em currentColor;white-space:nowrap;color:var(--paint);transform:scaleY(1.28);padding-right:.07em}
+.sceneArt strong span{display:block}.sceneArt .pop{position:absolute;width:min(47vw,49vh);filter:drop-shadow(0 16px 10px #2e1d1b22);pointer-events:none}
+.say{width:min(86%,880px);margin:0 auto}.say h3{font-size:clamp(27px,4vw,78px);font-weight:900;letter-spacing:-.072em}.say p{max-width:695px;font-size:clamp(16px,1.25vw,21px);margin:13px auto 0;line-height:1.6}
+.story .choices{display:flex;justify-content:center;gap:10px;padding:clamp(20px,4.2vh,60px) 4vw clamp(23px,5.4vh,75px);background:none}
+.story .choices button{padding:13px 1.4vw;white-space:nowrap;font-size:clamp(13px,1.1vw,20px);border-radius:50px;gap:10px}.story .choices button:after{display:none}.story .choices b{font-size:.83em}.story .choices button[aria-pressed=true]{box-shadow:3px 3px black}
+.break{overflow:hidden;background:var(--pink);border-top:2px solid;line-height:1;padding:2.6vw 0;position:relative}
+.break div{width:max-content;white-space:nowrap;font-size:clamp(60px,10vw,174px);font-weight:1000;letter-spacing:-.072em;-webkit-text-stroke:.018em currentColor;will-change:transform}
+.break i{color:var(--yellow);-webkit-text-stroke:2px var(--ink);font-style:normal}
+#compare{scroll-margin-top:var(--nav)}
+@media(max-width:900px){.story .choices button{padding:12px 13px}.story .choices b{display:none}.story .choices{gap:7px}}
+@media(max-width:760px){:root{--nav:66px}#ideas{height:390svh}.storyTop{gap:10px}.storyTop .kicker,.storyTop a,.storyTop em{font-size:12px}.story .choices{display:grid;grid-template-columns:1fr 1fr;padding:20px 5% max(25px,env(safe-area-inset-bottom));gap:8px}.story .choices button{padding:12px 3px;font-size:clamp(11px,3.3vw,15px)}.sceneArt strong{font-size:24vw;transform:scaleY(1.82)}.sceneArt .pop{width:min(76vw,39svh)}.say{width:90%}.say h3{font-size:clamp(21px,6vw,34px)}.say p{font-size:clamp(14px,3.8vw,17px);line-height:1.56;min-height:4.68em;margin-top:10px}}
+@media(max-height:700px) and (min-width:761px){.sceneArt .pop{width:41vh}.sceneArt strong{font-size:27vh}.say h3{font-size:5vh}.say p{font-size:15px;margin-top:8px}.story .choices{padding-block:19px}.storyTop{padding-top:12px}}
+@media(max-height:560px),(prefers-reduced-motion:reduce){
+#ideas{height:auto}.story{position:relative;top:0;height:auto;display:flex;flex-direction:column}.storyTop{padding:24px 0}.belt{display:block}.scene:not(.current){display:none}.sceneArt{flex:none;height:min(42vh,55vw);min-height:154px}.sceneArt .pop{width:min(42vh,56vw)}.sceneArt strong{font-size:min(24vw,24vh);transform:scaleY(1.3)}.say{margin-top:16px}.break div{font-size:8vw}.story .choices{width:100%}
+}
+@media(max-width:760px) and (min-height:561px){.sceneArt strong{top:20%;transform:scaleY(1.42)}.sceneArt .pop{top:33%;width:min(69vw,34svh)}}@media(max-width:760px) and (min-height:561px) and (max-height:690px){.sceneArt strong{top:14%}.sceneArt .pop{width:min(57vw,31svh)}} </style></head><body>
 <header><nav><a href="#home"><img src="logo.svg?v=smile" alt="Roomly"></a><div class="row"><a href="#ideas">활용 아이디어</a><a href="#compare">배치 비교</a><a href="#guide">사용법</a><a href="#faq">FAQ</a></div><a href="editor.html?v=smile" class="pill">편집기 열기 ↗</a></nav></header>
 <main id="home"><section class="hero"><div class="heroIn">
 <div class="intro"><div class="kicker">3D 인테리어 스튜디오</div><h1>가구를 옮기기 전,<br><span>먼저 놓아봐요.</span></h1><p>우리 집 크기에 맞춰 벽을 그리고<br>가구와 소품 81종으로 내 공간을 꾸며 보세요.</p><div class="row"><a href="editor.html?v=smile" class="pill">3D로 방 꾸미기　↗</a><b>가입 없이 시작</b></div></div>
 <div class="demo"><div class="bar">나의 미니 거실<button id="shuffle">↻ 배치 바꾸기</button></div>
 <div class="board"><div class="rug"></div><button aria-label="초록 소파" class="pop" style="width:57%;left:39%;top:34%"></button><button class="pop p1" aria-label="핑크 조명" style="width:23%;left:75%;top:26%"></button><button class="pop p2" aria-label="파란 의자" style="width:36%;left:73%;top:69%"></button><button class="pop p3" aria-label="꽃병" style="width:23%;left:25%;top:69%"></button></div>
 <small>가구를 직접 끌어 보세요. 이곳은 배치 연습용이에요.</small></div></div></section>
-<section class="wrap" id="ideas"><div class="kicker">01　/　활용 아이디어</div><h2>어떤 고민이 있나요?</h2>
-<div class="choose"><div class="choices"><button aria-pressed="true" style="--tint:var(--mint)"><b>01</b>새 소파가 들어갈까?</button><button aria-pressed="false" style="--tint:var(--sky)"><b>02</b>작업 공간이 필요해요</button><button aria-pressed="false" style="--tint:var(--pink)"><b>03</b>저녁엔 어떤 느낌일까?</button><button aria-pressed="false" style="--tint:var(--lilac)"><b>04</b>소품만 바꿔 볼까?</button></div>
-<div class="answer" aria-live="polite"><i class="pop" aria-hidden="true"></i><h3>소파 앞을 지날 수 있을까요?</h3><p>먼저 거실에 소파를 놓고 테이블을 조금씩 밀어 보세요. 현관에서 주방까지 이어지는 길을 위에서 살펴보면 넓게 비워 둘 곳이 보여요.</p></div></div></section>
-<section id="compare"><div class="try"><div class="compareCopy"><div class="kicker">02　/　4.8 × 3.6 m</div>
+<section id="ideas" aria-label="활용 아이디어"><div class="story"><div class="storyTop"><h2 class="kicker">01　/　활용 아이디어</h2><em>01 / 04</em><div class="meter"><i></i></div><a href="#compare">배치 비교로 ↓</a></div><div class="belt"></div><div class="choices"><button aria-pressed="true" style="--tint:var(--mint)"><b>01</b>새 소파가 들어갈까?</button><button aria-pressed="false" style="--tint:var(--sky)"><b>02</b>작업 공간이 필요해요</button><button aria-pressed="false" style="--tint:var(--pink)"><b>03</b>저녁엔 어떤 느낌일까?</button><button aria-pressed="false" style="--tint:var(--lilac)"><b>04</b>소품만 바꿔 볼까?</button></div>
+</div></section><div class="break" aria-hidden="true"><div>ONE ROOM <i>✳</i> TWO LAYOUTS <i>✳</i> YOUR CHOICE</div></div><section id="compare"><div class="try"><div class="compareCopy"><div class="kicker">02　/　4.8 × 3.6 m</div>
 <h2>같은 거실도<br>소파 방향에 따라<br>달라져요.</h2>
 <p>창가를 넓게 쓰고 싶나요? 아니면 거실을 가로지르는 길을 비워 두고 싶나요? 두 가지 배치를 번갈아 보세요.</p>
 <div class="switch"><button aria-pressed="true">A 창가 배치</button><button aria-pressed="false">B 벽면 배치</button></div>
@@ -84,8 +103,61 @@ m.onlostpointercapture=()=>{hold=null;m.classList.remove('drag')}
 m.onkeydown=e=>{let d={ArrowUp:[0,-4],ArrowDown:[0,4],ArrowLeft:[-4,0],ArrowRight:[4,0]}[e.key];if(d){e.preventDefault();position(m,parseFloat(m.style.left)+d[0],parseFloat(m.style.top)+d[1])}}
 }
 q('#shuffle').onclick=()=>{let locations=[[[39,34],[75,26],[73,69],[25,69]],[[61,34],[16,31],[27,69],[75,71]],[[42,62],[17,24],[79,39],[49,19]]];layout=(layout+1)%3;items.forEach((m,i)=>{position(m,...locations[layout][i]);m.style.zIndex=locations[layout][i][1]});layer=90}
-let answers=[[0,q('.answer h3').textContent,q('.answer p').textContent],[2,'침실 한쪽을 작은 서재로','책상과 의자를 놓고 파티션으로 침대와 나눠 보세요. 평면도에서 간격을 확인하고 3D로 돌려 보면 창문이 가려지는지도 알 수 있어요.'],[1,'같은 가구도 빛에 따라 달라요','소파 옆에 램프를 놓고 햇살, 흐림, 저녁으로 바꿔 보세요. 벽에 드리우는 그림자와 나무의 색감이 어떻게 변하는지 비교해 보세요.'],[3,'큰 가구는 그대로 두고','같은 소파 앞에 다른 러그를 깔고 창가에 식물을 놓아 보세요. 가구와 소품 81종 중에서 골라 색과 크기를 바꿀 수 있어요.']]
-all('.choices button').forEach((b,i)=>b.onclick=()=>{all('.choices button').forEach(x=>x.setAttribute('aria-pressed',x===b));let [k,title,copy]=answers[i];q('.answer').style.background=b.style.getPropertyValue('--tint');q('.answer i').className='pop p'+k;q('.answer h3').textContent=title;q('.answer p').textContent=copy;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)q('.answer i').animate([{transform:'scale(.78) rotate(-12deg)'},{transform:'none'}],{duration:360,easing:'ease-out'})})
+let answers=[[0,'소파 앞을 지날 수 있을까요?','거실에 소파를 놓고 테이블을 조금씩 밀어 보세요. 현관에서 주방까지 이어지는 길을 위에서 살펴보면 넓게 비워 둘 곳이 보여요.'],[2,'침실 한쪽을 작은 서재로','책상과 의자를 놓고 파티션으로 침대와 나눠 보세요. 평면도에서 간격을 확인하고 3D로 돌려 보면 창문이 가려지는지도 알 수 있어요.'],[1,'같은 가구도 빛에 따라 달라요','소파 옆에 램프를 놓고 햇살, 흐림, 저녁으로 바꿔 보세요. 벽에 드리우는 그림자와 나무의 색감이 어떻게 변하는지 비교해 보세요.'],[3,'큰 가구는 그대로 두고','같은 소파 앞에 다른 러그를 깔고 창가에 식물을 놓아 보세요. 가구와 소품 81종 중에서 골라 색과 크기를 바꿀 수 있어요.']]
+const story=q('.story'),section=q('#ideas'),belt=q('.belt'),controls=all('.story .choices button'),wordStrip=q('.break div')
+const calm=matchMedia('(max-height:560px), (prefers-reduced-motion:reduce)')
+let active=-1,raf=0
+const frames=answers.map(([pic,heading,desc],i)=>{
+let el=document.createElement('article'),word=['MOVE','WORK','GLOW','PLAY'][i]
+el.className='scene'
+el.style.setProperty('--paint',['#13d88c','#82bff2','#ff82bf','#ae91fa'][i])
+el.innerHTML='<div class="sceneArt" aria-hidden="true"><strong>'+[...word].map(c=>'<span>'+c+'</span>').join('')+'</strong><i class="pop p'+pic+'"></i></div><div class="say"><h3>'+heading+'</h3><p>'+desc+'</p></div>'
+belt.append(el)
+return {el,pic:el.querySelector('.pop'),letters:[...el.querySelectorAll('span')],caption:el.querySelector('.say')}
+})
+function selectFrame(index){
+if(active===index)return
+active=index
+q('.storyTop em').textContent='0'+(index+1)+' / 04'
+controls.forEach((b,j)=>{b.setAttribute('aria-pressed',j===index);frames[j].el.classList.toggle('current',j===index);frames[j].el.setAttribute('aria-hidden',j!==index)})
+}
+let clamp=x=>Math.min(1,Math.max(0,x))
+function travel(){
+let top=document.querySelector('header').offsetHeight
+return [section.getBoundingClientRect().top+scrollY-top,Math.max(1,section.offsetHeight-story.offsetHeight)]}
+function paintStory(){
+raf=0
+if(calm.matches)return
+let [start,length]=travel(),p=clamp((scrollY-start)/length),v=p*3.14
+let base=Math.floor(v),fraction=v-base,u=clamp((fraction-.16)/.75),t=Math.min(3,base+u*u*(3-2*u))
+if(v>=3)t=3
+selectFrame(Math.round(t))
+q('.meter i').style.transform='scaleX('+(.25+t*.25)+')'
+belt.style.transform='translate3d('+(-100*t)+'%,0,0)'
+let entry=clamp((start-scrollY)/story.offsetHeight),exit=clamp((scrollY-start-length)/story.offsetHeight)
+frames.forEach(({el,pic,letters,caption},i)=>{
+let d=i-t
+if(Math.abs(d)>1.1)return
+let amount=Math.abs(d),punch=i===0?entry:i===3?exit:0
+pic.style.transform='translate3d('+(-d*34)+'%,'+((entry-exit)*-25)+'%,0) rotate('+(d*38+entry*16-exit*20)+'deg) scale('+(1-amount*.16-punch*.24)+')'
+letters.forEach((span,n)=>span.style.transform='translate3d(0,'+((n%2?1:-1)*(amount*55+punch*36))+'%,0) rotate('+(d*(n-1.5)*9)+'deg)')
+caption.style.transform='translateY('+(amount*30)+'px)'
+caption.style.opacity=1-clamp(amount*1.4)
+})
+let b=wordStrip.parentNode.getBoundingClientRect(),ratio=clamp((innerHeight-b.top)/(innerHeight+b.height))
+wordStrip.style.transform='translate3d('+(-Math.max(0,wordStrip.scrollWidth-innerWidth)*ratio)+'px,0,0)'
+}
+function queue(){if(!raf)raf=requestAnimationFrame(paintStory)}
+controls.forEach((b,i)=>b.onclick=()=>{
+if(calm.matches){selectFrame(i);q('.meter i').style.transform='scaleX('+(.25+i*.25)+')';return}
+let [start,length]=travel()
+scrollTo({top:start+length*(i+.06)/3.14,behavior:'smooth'})
+})
+function reset(){
+belt.style.transform=wordStrip.style.transform=''
+for(let fr of frames)for(let el of [fr.pic,fr.caption,...fr.letters])el.removeAttribute('style')
+selectFrame(Math.max(active,0));paintStory()}
+calm.addEventListener('change',reset);addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);addEventListener('pageshow',queue);reset()
 const result=q('#result'),orig=result.textContent
 all('.switch button').forEach((b,i)=>b.onclick=()=>{q('.floor').classList.toggle('alt',!!i);all('.switch button').forEach(x=>x.setAttribute('aria-pressed',x===b));result.textContent=i?'소파를 옆 벽으로 돌리면 창가가 비어요. 작은 화분을 두기 좋지만, 입구에서 소파 모서리를 돌아가야 해요.':orig})
 let see=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('before');see.unobserve(e.target)}}))
