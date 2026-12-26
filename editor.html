@@ -69,8 +69,8 @@ article .row button{flex:1;padding:9px 5px;font-size:13px}article .row button:nt
 @media(max-width:900px),(max-height:560px){#levels{left:0;top:54px}#levels>*{padding:7px 9px;font-size:12px}}
 @media(max-width:540px){#levels{top:94px;gap:3px}#levels>*{padding:5px 6px;font-size:11px}#floorSelect{width:26vw}#building{padding:15px}}
 @media(max-width:365px){#levels>*{padding:5px 3px;font-size:10px}}</style>
-<header><button class=green id=library>＋ 가구</button><strong><a href="./?v=quick"><img alt="Roomly" src="logo.svg?v=smile" style="width:123px"></a></strong><input id=title value="나의 해피룸" aria-label="프로젝트 이름"><small id=statusText style="margin-right:auto">✓ 자동 저장</small><button id=undo>↶ 실행 취소</button><button id=redo>↷</button><button id=clearAll>빈 방</button><button id=openFile>불러오기</button><input hidden type=file id=file accept=".json"><button class=green id=save>↓ 저장하기</button></header>
-<aside><div class=row><h3>가구 라이브러리</h3><small id=count></small></div><input id=search placeholder="⌕　가구와 소품 검색"><div id=chips></div><div id=list></div></aside>
+<header><button class=green id=library>＋ 가구·인물</button><strong><a href="./?v=quick"><img alt="Roomly" src="logo.svg?v=smile" style="width:123px"></a></strong><input id=title value="나의 해피룸" aria-label="프로젝트 이름"><small id=statusText style="margin-right:auto">✓ 자동 저장</small><button id=undo title="실행 취소 (Ctrl+Z)">↶ 실행 취소</button><button id=redo title="다시 실행 (Ctrl+Shift+Z)">↷</button><button id=clearAll>빈 방</button><button id=openFile>불러오기</button><input hidden type=file id=file accept=".json"><button class=green id=save>↓ 저장하기</button></header>
+<aside><div class=row><h3>가구 · 인물</h3><small id=count></small></div><input id=search placeholder="⌕　가구, 인물, 소품 검색"><div id=chips></div><div id=list></div></aside>
 <div id="levels"><button id="buildMenu">▦ 건물 유형</button><select id="floorSelect" aria-label="편집할 층"></select><button id="addLevel" title="빈 층 추가">＋ 층</button><button id="stairs">계단</button><button id="allLevels">전체 보기</button></div>
 <dialog id="building">
 <div class="row"><h3>건물 유형과 층 관리</h3><button onclick="this.closest('dialog').close()" aria-label="닫기">✕</button></div>
@@ -79,6 +79,20 @@ article .row button{flex:1;padding:9px 5px;font-size:13px}article .row button:nt
 <p>현재 층을 교체하면 이 층의 크기, 벽, 가구가 모두 바뀝니다. 실행 취소로 되돌릴 수 있어요.</p>
 <hr><h4 id="targetLevel"></h4><div class="row"><button id="copyLevel">층 복제</button><button id="dropLevel">현재 층 삭제</button></div>
 <p>최대 8층까지 만들 수 있어요. 계단은 아래층에 두면 바로 위층에도 같은 위치에 표시됩니다. 층을 삭제하면 위층의 번호가 하나씩 내려갑니다.</p></dialog><main id=stage><svg id=overlay></svg><nav style="left:22px;top:22px"><button class=on id=three>3D 뷰</button><button id=topView>평면도</button><button id=plan>벽 그리기</button></nav><nav style="right:22px;top:22px"><button id=light title="조명 전환">◐ 햇살</button><button id=low>낮은 벽</button><button id=settings>방 설정</button></nav><nav style="bottom:52px;left:50%;transform:translateX(-50%)"><button id=minus>－</button><span id=zoom>100%</span><button id=plus>＋</button>│<button id=home>⌂　기본 시점</button></nav><nav id=tools><button id=pen>그리기</button><button id=cut>선 끊기</button><button id=door>출입구</button><button id=erase>지우기</button><button id=finish class=green>완료</button></nav><div id=hint>가구 드래그로 이동　 ·　 빈 공간 드래그로 회전　 ·　 휠로 확대　 ·　 R 회전　 ·　 Del 삭제</div><article hidden id=panel></article></main>
+<style>
+#formats{width:min(340px,92vw);padding:22px;border:2px solid #171717;border-radius:20px;box-shadow:5px 5px #171717}
+#formats::backdrop{background:#17171755}
+#formats form{display:grid;gap:12px}
+#formats h3{margin:0;flex:1}
+#formats form>button{text-align:left;padding:14px;background:#dceeff}
+#formats form>button:last-child{background:var(--yellow)}
+</style>
+<dialog id="formats" aria-labelledby="formatTitle"><form method="dialog">
+<div class="row"><h3 id="formatTitle">작품 저장</h3><button aria-label="닫기">×</button></div>
+<button value="png">PNG　현재 화면 이미지</button>
+<button value="pdf">PDF　현재 화면 한 페이지</button>
+<button value="json">JSON　다시 편집할 프로젝트</button>
+</form></dialog>
 <script type=module>
 import * as T from './three.js'
 const $=id=>document.getElementById(id),stage=$('stage'),panel=$('panel'),render=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:false}),cv=render.domElement
@@ -100,6 +114,9 @@ const data=[
 ,
 ['계단','직선 계단|stairs|b57b46|1','반환 계단|stairs|956141|2','나선 계단|stairs|bf9164|3'],
 ['시설','카페 카운터|counter|94623e|2.7|1','접수 데스크|counter|8abeb9|2.4|.98','에스프레소 머신|coffee|b6b7b0','계산대|pos|89adae','진료 침대|care|87bebe','수액 거치대|iv|a2dbea','의료 십자|cross|df5555','칠판|board|245949','교탁|desk|a17c53|1.18|1','학생 책상|desk|cf9864|.92|.73','대기 의자|s|71a1bf|1.09','전시 좌대|platform|fefbf1|.65|1','공연 무대|platform|915d42|6|.46','소포 상자|parcel|c69966','장비 보관함|locker|b74632','농구 골대|hoop|d75d30','코트 매트|court|628bb5','수영 레인|pool|68d3ee','수영 출발대|block|327bd2','아이스링크|ice|dfefff','미끄럼틀|slide|ec5c45','그네|swing|168965','승차 안내판|sign|193048']
+,// Saved items reference catalog positions. Always append new models.
+['인물','20대 남성|man|537692','20대 여성|woman|cb7869'],
+['수납','스탠드 행거|rack|44494b']
 ],cat=data.flatMap(([group,...a])=>a.map(x=>{let [name,t,c,w,h]=x.split('|');return {group,name,t,c:'#'+c,w:+w,h:+h}}))
 let wood='#9f6944',white='#fff6e4',dark='#393b36',box=new T.BoxGeometry(),ball=new T.SphereGeometry(1,16,10),tube=new T.CylinderGeometry(1,1,1,32),mats={}
 const roundedCache=new Map()
@@ -206,6 +223,61 @@ let x=p.getX(j),y=p.getY(j),z=p.getZ(j),a=(1-4*x*x),b=(1-4*y*y)
 p.setXYZ(j,x*(.98-.065*b+.01*Math.sin(30*y)),y*(.98-.06*a),z*(.09+.99*Math.sqrt(Math.max(0,a*b))+.04*Math.cos(44*x)*Math.sin(18*y)))}
 g.computeVertexNormals();return g}));m.rotation.set(-.25,angle*.32,angle)}
 switch(t){
+case 'man':
+case 'woman': {
+  const woman=t==='woman', hair='#231f23', skin='#efbc99'
+  const pants=woman?'#425773':'#333946', shoulder=woman?.175:.205
+  // Relaxed knit top, wide trousers and sneakers.
+  for(const side of [-1,1]){
+    const x=side*.101, z=side*.04
+    B(x,.056,z+.037,.15,.11,.277,white)
+    B(x,.019,z+.037,.154,.038,.28,'#cfbfa8')
+    rod(x,.92,0,x,.09,z,.103,pants)
+    rod(side*shoulder,1.36,0,side*.264,.89,.035,.081,c)
+    E(side*shoulder,1.36,0,.085,.089,.096,c)
+    E(side*.265,.841,.04,.045,.087,.052,skin)
+  }
+  E(0,.912,0,.195,.145,.121,pants)
+  B(0,1.176,0,shoulder*2+.04,.477,.266,c)
+  E(0,1.37,0,shoulder+.035,.095,.143,c)
+  C(0,1.46,0,.071,.14,skin)
+  C(0,1.435,0,.097,.044,white)
+  E(0,1.616,.012,.125,.151,.13,skin)
+  E(0,1.684,-.016,.142,.116,.146,hair)
+  E(-.066,1.693,.103,.086,.042,.038,hair).rotation.z=.43
+  E(.076,1.699,.097,.067,.039,.04,hair).rotation.z=-.58
+  if(woman) E(0,1.53,-.088,.159,.235,.102,hair)
+  for(const side of [-1,1]){
+    E(side*.123,1.60,0,.024,.034,.022,skin)
+    E(side*.047,1.616,.133,.009,.013,.007,hair)
+    if(woman) E(side*.127,1.562,.029,.029,.151,.049,hair)
+  }
+  E(0,1.559,.133,.022,.005,.004,'#a3564b')
+  if(woman) for(const mesh of G.children){
+    mesh.scale.multiplyScalar(.925)
+    mesh.position.multiplyScalar(.925)
+  }
+  break
+}
+case 'rack': {
+  for(const x of [-.55,.55]){
+    B(x,.04,0,.047,.08,.5)
+    C(x,.82,0,.021,1.58)
+  }
+  B(0,.17,0,1.14,.042,.405,wood)
+  C(0,1.603,0,.022,1.19).rotation.z=Math.PI/2
+  for(const x of [-.36,-.18,0,.18,.36]){
+    C(x,1.558,0,.008,.135,wood)
+    for(const side of [-1,1]) rod(x,1.51,0,x,1.425,side*.21,.016,wood)
+    B(x,1.425,0,.02,.02,.42,wood)
+    if(x<=0){
+      const fabric=x===0?'#81958c':x<-.2?'#c48857':white
+      B(x,1.105,0,.106,.724,.395,fabric)
+      for(const side of [-1,1]) B(x,1.18,side*.21,.12,.5,.105,fabric).rotation.x=-side*.15
+    }
+  }
+  break
+}
 case'stairs':{
 let spiral=w===3,turn=w===2,n=spiral?18:16,last
 for(let j=0;j<n;j++){
@@ -338,8 +410,8 @@ nextThumb()})}
 const watch=new IntersectionObserver(entries=>{for(let e of entries){if(e.isIntersecting)queue.add(e.target);else queue.delete(e.target)}nextThumb()},{root:$('list'),rootMargin:'60px'})
 function gallery(){watch.disconnect();queue.clear();
 $('chips').replaceChildren();$('list').replaceChildren()
-for(let v of ['전체','계단','시설',...data.slice(0,-2).map(a=>a[0])]){let b=document.createElement('button');b.textContent=v;b.className=v==group?'on':'';b.onclick=()=>{group=v;gallery()};$('chips').append(b)}
-cat.forEach((a,i)=>{if((group=='전체'||group==a.group)&&a.name.includes($('search').value.trim())){let b=document.createElement('button');let img=document.createElement('img');img.alt='';img.dataset.index=i;b.append(img,a.name);if(a.url)img.src=a.url;else watch.observe(img);b.onclick=()=>{if(overview)goFloor(project.active);document.body.classList.remove('open');if(mode)tool('');record();let t=a.t;D.items.push({i,x:0,z:'fwhvRH'.includes(t)?-D.d/2+.09:0,y:'fwvH'.includes(t)?1:0,r:0,k:1});sel=D.items.length-1;if(isStair(D.items[sel])){let st=D.items[sel];st.k=Math.min(1,(D.d-.16)/4.1,(D.w-.16)/2.4);st.x=Math.max(0,D.w/2-1.26)}build();edit()};$('list').append(b)}});$('count').textContent=$('list').children.length+'종';$('list').scrollTop=0}
+for(let v of new Set(['전체','인물','계단','시설',...data.map(a=>a[0])])){let b=document.createElement('button');b.textContent=v;b.className=v==group?'on':'';b.onclick=()=>{group=v;gallery()};$('chips').append(b)}
+cat.forEach((a,i)=>{if((group=='전체'||group==a.group)&&(a.group+' '+a.name+(a.group==='인물'?' 한국 사람 '+(a.t==='man'?'남자':'여자'):'')).includes($('search').value.trim())){let b=document.createElement('button');let img=document.createElement('img');img.alt='';img.dataset.index=i;b.append(img,a.name);if(a.url)img.src=a.url;else watch.observe(img);b.onclick=()=>{if(overview)goFloor(project.active);document.body.classList.remove('open');if(mode)tool('');record();let t=a.t;D.items.push({i,x:0,z:'fwhvRH'.includes(t)?-D.d/2+.09:0,y:'fwvH'.includes(t)?1:0,r:0,k:1});sel=D.items.length-1;if(isStair(D.items[sel])){let st=D.items[sel];st.k=Math.min(1,(D.d-.16)/4.1,(D.w-.16)/2.4);st.x=Math.max(0,D.w/2-1.26)}build();edit()};$('list').append(b)}});$('count').textContent=$('list').children.length+'종';$('list').scrollTop=0}
 $('search').oninput=gallery;gallery()
 let D=JSON.parse(localStorage.roomly1||'null')||{name:'나의 해피룸',w:6,d:4.8,h:2.8,wall:'#eee7d9',floor:'#d7b58d',items:[]},sel=-1,objects=[],walls=[],room=new T.Group(),past=[],future=[],az=.54,el=.52,Z=1,flat=false
 if(!localStorage.roomly1)for(let [name,x,z,r=0,y=0] of [['라인 러그',-.28,.32],['모듈 소파',-.42,-1.42],['원형 테이블',-.32,.16,0,.03],['책 더미',-.45,.2,0,.42],['도자기 꽃병',-.1,.05,0,.42],['라운지 체어',1.55,.6,-57],['몬스테라',2.35,-1.65],['플로어 램프',-1.99,-1.67],['오픈 책장',-2.74,-1.66,90],['낮은 수납장',-2.69,.55,90],['미니 화분',-2.66,1.07,0,.66],['추상화',-.45,-2.33,0,1.33],['창문',-2.92,.53,90,.95],['패브릭 스툴',-1.45,1.16]])D.items.push({i:cat.findIndex(a=>a.name==name),x,z,r,y,k:1})
@@ -693,10 +765,45 @@ function zoom(f){interact();Z=Math.max(.4,Math.min(4,Z*f));view()}
 cv.onwheel=e=>zoom(e.deltaY>0?.9:1.11);$('plus').onclick=()=>zoom(1.1);$('minus').onclick=()=>zoom(1/1.1);$('home').onclick=()=>{tool('');az=.62;el=.57;flat=false;Z=1;view()};$('three').onclick=()=>{tool('');flat=false;view()};$('topView').onclick=()=>{tool('');flat=true;view()}
 $('clearAll').textContent='층 비우기';$('clearAll').onclick=()=>{if(overview)goFloor(project.active);record();D.kind='자유형';D.items=[];D.lines=[];deselect();build()}
 $('title').onchange=e=>{record();project.name=e.target.value;save()}
-$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([serialize()]));a.download=project.name+'.json';a.click()}
+import {saveView} from './export-view.js'
+const formats=$('formats')
+$('save').onclick=()=>{
+  formats.returnValue=''
+  formats.showModal()
+}
+formats.onclose=async()=>{
+  const type=formats.returnValue
+  if(!type)return
+  try{
+    let file
+    if(type==='json')file=new Blob([serialize()],{type:'application/json'})
+    else{
+      mark.visible=false
+      try{
+        render.render(s,cam)
+        file=await saveView(cv,type)
+      }finally{draw()}
+    }
+    const link=document.createElement('a')
+    link.href=URL.createObjectURL(file)
+    link.download=project.name+'.'+type
+    link.click()
+    setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+  }catch(error){
+    console.error(error)
+    alert('파일을 저장하지 못했습니다. 다시 시도해 주세요.')
+  }
+}
 $('openFile').onclick=()=>$('file').click()
 $('file').onchange=async e=>{try{let p=decode(JSON.parse(await e.target.files[0].text()));record();loadProject(p)}catch{alert('Roomly 파일을 확인해 주세요.')}e.target.value=''}
-window.onkeydown=e=>{if($('building').open||$('guideBook').open)return;if(e.target.tagName=='INPUT')return;if(e.key=='Escape')tool('');if(e.ctrlKey&&e.key=='z')$('undo').click();if(sel>=0){let b=panel.querySelectorAll('.row button');if(e.key.toLowerCase()=='r')b[0].click();if(e.key=='Delete')b[2].click()}}
+window.onkeydown=e=>{
+if(document.querySelector('dialog[open]')||e.target.matches('input,textarea,[contenteditable]'))return
+if((e.ctrlKey||e.metaKey)&&!e.altKey&&['KeyZ','KeyY'].includes(e.code)){
+  e.preventDefault()
+  if(!drag) historyMove(...(e.shiftKey||e.code==='KeyY'?[future,past]:[past,future]))
+  return
+}
+if(e.key=='Escape')tool('');if(sel>=0){let b=panel.querySelectorAll('.row button');if(e.key.toLowerCase()=='r')b[0].click();if(e.key=='Delete')b[2].click()}}
 window.onresize=view;if(matchMedia('(max-width:900px)').matches){hint='가구를 끌어 이동 · 빈 곳을 끌어 회전 · 두 손가락으로 확대';document.getElementById("hint").textContent=hint}build()
 const requested=new URLSearchParams(location.search).get('kind')
 if(Object.hasOwn(typeInfo,requested)){selectKind(requested);openBuilding();history.replaceState(null,'',location.pathname+'?v=quick')}
@@ -735,7 +842,7 @@ aside .row:has(#quickRoom) h3{font-size:clamp(14px,4.3vw,17px);margin:0}
 <details><summary>03　가구와 소품 배치하기</summary><div>라이브러리에서 가구를 검색해 누른 뒤 원하는 자리로 끌어 보세요. 가구를 선택하면 세부 설정이 열립니다. 키보드에서는 R로 회전하고 Delete로 지울 수 있어요.</div></details>
 <details><summary>04　시점과 조명 바꾸기</summary><div>3D 뷰에서 빈 곳을 끌어 회전하고 휠이나 두 손가락으로 확대하세요. 조명 버튼으로 빛을 바꾸고 ‘기본 시점’으로 돌아올 수 있어요.</div></details>
 <details><summary>05　계단으로 층 연결하기</summary><div>‘＋ 층’으로 최대 8층까지 만들 수 있어요. 아래층에서 ‘계단’을 눌러 계단을 배치하고 위층에서 위치를 확인하세요. ‘전체 보기’로 층별 구조를 함께 살펴보세요.</div></details>
-<details><summary>06　저장하고 다시 열기</summary><div>작업은 현재 브라우저에 자동 저장됩니다. 다른 기기에서 이어서 작업하려면 ‘저장하기’로 파일을 내려받고 ‘불러오기’로 여세요. 편집기의 TOP은 가구 목록 맨 위로 이동합니다.</div></details>
+<details><summary>06　저장하고 다시 열기</summary><div>작업은 현재 브라우저에 자동 저장됩니다. Ctrl+Z로 배치와 삭제를 취소하고 Ctrl+Shift+Z로 다시 실행하세요. 저장하기에서 현재 화면을 PNG나 PDF로 저장할 수 있습니다. 다른 기기에서 이어서 작업하려면 ‘저장하기’에서 JSON 파일을 내려받고 ‘불러오기’로 여세요. 편집기의 TOP은 가구 목록 맨 위로 이동합니다.</div></details>
 </div></dialog>
 <script>(()=>{const [help,up]=document.querySelectorAll('#quickRoom button'),book=document.getElementById('guideBook')
 const quick=help.parentElement,narrow=matchMedia("(max-width:900px),(max-height:560px)");function syncMenu(){if(narrow.matches&&document.body.classList.contains("open"))document.querySelector("aside .row").append(quick);else book.before(quick)}new MutationObserver(syncMenu).observe(document.body,{attributes:true,attributeFilter:["class"]});narrow.addEventListener("change",syncMenu);syncMenu();help.onclick=()=>{book.showModal();document.getElementById("guideBody").scrollTop=0}
