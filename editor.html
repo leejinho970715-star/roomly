@@ -80,6 +80,9 @@ article .row button{flex:1;padding:9px 5px;font-size:13px}article .row button:nt
 <hr><h4 id="targetLevel"></h4><div class="row"><button id="copyLevel">층 복제</button><button id="dropLevel">현재 층 삭제</button></div>
 <p>최대 8층까지 만들 수 있어요. 계단은 아래층에 두면 바로 위층에도 같은 위치에 표시됩니다. 층을 삭제하면 위층의 번호가 하나씩 내려갑니다.</p></dialog><main id=stage><svg id=overlay></svg><nav style="left:22px;top:22px"><button class=on id=three>3D 뷰</button><button id=topView>평면도</button><button id=plan>벽 그리기</button></nav><nav style="right:22px;top:22px"><button id=light title="조명 전환">◐ 햇살</button><button id=low>낮은 벽</button><button id=settings>방 설정</button></nav><nav style="bottom:52px;left:50%;transform:translateX(-50%)"><button id=minus>－</button><span id=zoom>100%</span><button id=plus>＋</button>│<button id=home>⌂　기본 시점</button></nav><nav id=tools><button id=pen>그리기</button><button id=cut>선 끊기</button><button id=door>출입구</button><button id=erase>지우기</button><button id=finish class=green>완료</button></nav><div id=hint>가구 드래그로 이동　 ·　 빈 공간 드래그로 회전　 ·　 휠로 확대　 ·　 R 회전　 ·　 Del 삭제</div><article hidden id=panel></article></main>
 <style>
+.poses{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px;margin:12px 0;font-weight:bold}
+.poses select{min-width:0;padding:8px;border:1px solid;border-radius:9px;background:white;font:inherit;color:inherit}
+.poses select+select{grid-column:1/-1;background:#e0f6de}
 #formats{width:min(340px,92vw);padding:22px;border:2px solid #171717;border-radius:20px;box-shadow:5px 5px #171717}
 #formats::backdrop{background:#17171755}
 #formats form{display:grid;gap:12px}
@@ -94,6 +97,7 @@ article .row button{flex:1;padding:9px 5px;font-size:13px}article .row button:nt
 <button value="json">JSON　다시 편집할 프로젝트</button>
 </form></dialog>
 <script type=module>
+import {makePerson} from './person.js'
 import * as T from './three.js'
 const $=id=>document.getElementById(id),stage=$('stage'),panel=$('panel'),render=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:false}),cv=render.domElement
 stage.prepend(cv)
@@ -191,10 +195,11 @@ for(let [k,arr,n] of [['position',pos,3],['normal',nor,3],['uv',uv,2]])b.setAttr
 b.userData.batched=true;b.setIndex(idx);g.add(new T.Mesh(b,mat))}
 return g}
 let templates=new Map()
-function model(i,color){
-let k=i+':'+(color||cat[i].c)
+function model(i,color,pose){
+const sitting=pose==='sit'
+let k=i+':'+(color||cat[i].c)+(sitting?':sit':'')
 if(!templates.has(k)){
-let g=batch(make(i,color))
+let g=batch(make(i,color,sitting))
 for(let m of g.children){m.castShadow=m.material!==glassView;m.receiveShadow=true}
 templates.set(k,g)
 if(templates.size>110){
@@ -203,7 +208,7 @@ for(let mesh of old.children)if(mesh.geometry.userData.batched)mesh.geometry.dis
 }}
 return templates.get(k).clone()}
 const stemGeo=new T.CylinderGeometry(.78,1,1,10)
-function make(i,color){
+function make(i,color,sitting){
 let {t,c,w,h}=cat[i],G=new T.Group(); c=color||c
 function B(x,y,z,a,b,d,col=c,geo=box){if(geo===box)geo=rounded(a,b,d,'sam'.includes(t));let M=new T.Mesh(geo,finish(col,t));M.position.set(x,y,z);M.scale.set(a,b,d);G.add(M);return M}
 let C=(x,y,z,r,b,col)=>B(x,y,z,r,b,r,col,tube),E=(x,y,z,a,b,d,col)=>B(x,y,z,a,b,d,col,ball),legs=(a,b,d)=>{for(let x of [-a,a])for(let z of [-d,d])C(x,b/2,z,.035,b,wood)}
@@ -224,41 +229,9 @@ p.setXYZ(j,x*(.98-.065*b+.01*Math.sin(30*y)),y*(.98-.06*a),z*(.09+.99*Math.sqrt(
 g.computeVertexNormals();return g}));m.rotation.set(-.25,angle*.32,angle)}
 switch(t){
 case 'man':
-case 'woman': {
-  const woman=t==='woman', hair='#231f23', skin='#efbc99'
-  const pants=woman?'#425773':'#333946', shoulder=woman?.175:.205
-  // Relaxed knit top, wide trousers and sneakers.
-  for(const side of [-1,1]){
-    const x=side*.101, z=side*.04
-    B(x,.056,z+.037,.15,.11,.277,white)
-    B(x,.019,z+.037,.154,.038,.28,'#cfbfa8')
-    rod(x,.92,0,x,.09,z,.103,pants)
-    rod(side*shoulder,1.36,0,side*.264,.89,.035,.081,c)
-    E(side*shoulder,1.36,0,.085,.089,.096,c)
-    E(side*.265,.841,.04,.045,.087,.052,skin)
-  }
-  E(0,.912,0,.195,.145,.121,pants)
-  B(0,1.176,0,shoulder*2+.04,.477,.266,c)
-  E(0,1.37,0,shoulder+.035,.095,.143,c)
-  C(0,1.46,0,.071,.14,skin)
-  C(0,1.435,0,.097,.044,white)
-  E(0,1.616,.012,.125,.151,.13,skin)
-  E(0,1.684,-.016,.142,.116,.146,hair)
-  E(-.066,1.693,.103,.086,.042,.038,hair).rotation.z=.43
-  E(.076,1.699,.097,.067,.039,.04,hair).rotation.z=-.58
-  if(woman) E(0,1.53,-.088,.159,.235,.102,hair)
-  for(const side of [-1,1]){
-    E(side*.123,1.60,0,.024,.034,.022,skin)
-    E(side*.047,1.616,.133,.009,.013,.007,hair)
-    if(woman) E(side*.127,1.562,.029,.029,.151,.049,hair)
-  }
-  E(0,1.559,.133,.022,.005,.004,'#a3564b')
-  if(woman) for(const mesh of G.children){
-    mesh.scale.multiplyScalar(.925)
-    mesh.position.multiplyScalar(.925)
-  }
+case 'woman':
+  makePerson({B,E,G,color:c,woman:t==='woman',sitting,cached})
   break
-}
 case 'rack': {
   for(const x of [-.55,.55]){
     B(x,.04,0,.047,.08,.5)
@@ -727,7 +700,7 @@ edgeShade(walls[0],0,-.5+.002/h,.5+.21/.12,1,.42/.12,Math.PI/2,0,0)
 edgeShade(walls[1],.5+.21/.12,-.5+.002/h,0,1,.42/.12,Math.PI/2,0,-Math.PI/2)
 partitions(slab)
 objects=D.items.map(o=>{
-let g=model(o.i,o.c);room.add(g);let b=new T.Box3().setFromObject(g),v=b.getSize(new T.Vector3())
+let g=model(o.i,o.c,o.pose);room.add(g);let b=new T.Box3().setFromObject(g),v=b.getSize(new T.Vector3())
 if(!isStair(o)&&!'fwghuvRXH'.includes(cat[o.i].t)){
 let shadow=new T.Mesh(softPlane,mats.shadow);shadow.scale.set(v.x*1.65,v.z*1.67,1);shadow.rotation.x=-Math.PI/2;shadow.position.y=.005;shadow.raycast=()=>{};g.add(shadow)}
 return g})
@@ -738,7 +711,52 @@ D.items.forEach((o,i)=>{if(['f','w','h','v','R','H','board','cross'].includes(ca
 return {walls,parts,decor,d,w,problems}}
 
 stage.addEventListener('click',e=>{if(overview&&['plan','settings','topView','three','light'].includes(e.target.id))goFloor(project.active)},true)
+function poseControls(person){
+  const pose=document.createElement('select')
+  pose.setAttribute('aria-label','인물 자세')
+  pose.add(new Option('서 있기','stand'))
+  pose.add(new Option('앉기','sit'))
+  pose.value=person.pose==='sit'?'sit':'stand'
+  pose.onchange=()=>{
+    record()
+    person.pose=pose.value
+    if(person.pose==='stand')person.y=0
+    build()
+    edit()
+  }
+  const controls=document.createElement('div')
+  controls.className='poses'
+  controls.append('자세',pose)
+  panel.append(controls)
+  if(pose.value!=='sit')return
+  const seats=D.items.filter(item=>['c','s'].includes(cat[item.i].t))
+    .sort((a,b)=>dist(person,a)-dist(person,b))
+  if(!seats.length)return
+  const target=document.createElement('select')
+  target.setAttribute('aria-label','앉을 가구')
+  target.add(new Option('가구에 맞춰 앉히기',''))
+  seats.forEach((seat,index)=>{
+    const distance=dist(person,seat).toFixed(1)
+    target.add(new Option(cat[seat.i].name+' · '+distance+'m',index))
+  })
+  target.onchange=()=>{
+    const seat=seats[target.value]
+    if(!seat)return
+    record()
+    const angle=seat.r*Math.PI/180
+    const offset=(cat[seat.i].t==='s'?.16:-.045)*seat.k
+    person.x=seat.x+Math.sin(angle)*offset
+    person.z=seat.z+Math.cos(angle)*offset
+    person.r=seat.r
+    const scale=cat[person.i].t==='woman'?.93:1
+    person.y=Math.max(0,Math.round((seat.y+.56*seat.k-.56*scale*person.k)*1000)/1000)
+    build()
+    edit()
+  }
+  controls.append(target)
+}
 function edit(){panel.hidden=false;let o=D.items[sel],p=o||D;panel.innerHTML='<button style="float:right;padding:2px 6px;border:none" id=close>✕</button><h3>'+(o?cat[o.i].name:'방 설정')+'</h3>'
+if(o&&cat[o.i].group==='인물')poseControls(o)
 for(let [key,name,min,max] of o?[['c','색상'],['k','크기 배율',.1,5],['r','회전 °',-360,360],['y','바닥에서 높이 m',0,6],['x','좌우 m',-10,10],['z','앞뒤 m',-10,10]]:[['w','가로 m',2,15],['d','세로 m',2,15],['h','천장 높이 m',2,6],['wall','벽 색상'],['floor','원목 색상']]){
 if(o&&isStair(o)&&key==='y')continue;let l=document.createElement('label'),a=document.createElement('input');l.textContent=name;a.type=min==null?'color':'number';a.step=key=='r'?15:.05;a.value=p[key]??cat[o.i].c;a.onchange=()=>{record();p[key]=min==null?a.value:Math.max(min,Math.min(max,+a.value));a.value=p[key];if(!o){D.items.forEach(clamp);for(let l of D.lines){clamp(l.a);clamp(l.b)}D.lines=D.lines.filter(l=>dist(l.a,l.b)>.09)};build()};l.append(a);panel.append(l)}
 $('close').onclick=deselect
