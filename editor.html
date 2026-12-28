@@ -69,7 +69,7 @@ article .row button{flex:1;padding:9px 5px;font-size:13px}article .row button:nt
 @media(max-width:900px),(max-height:560px){#levels{left:0;top:54px}#levels>*{padding:7px 9px;font-size:12px}}
 @media(max-width:540px){#levels{top:94px;gap:3px}#levels>*{padding:5px 6px;font-size:11px}#floorSelect{width:26vw}#building{padding:15px}}
 @media(max-width:365px){#levels>*{padding:5px 3px;font-size:10px}}</style>
-<header><button class=green id=library>＋ 가구·인물</button><strong><a href="./?v=quick"><img alt="Roomly" src="logo.svg?v=smile" style="width:123px"></a></strong><input id=title value="나의 해피룸" aria-label="프로젝트 이름"><small id=statusText style="margin-right:auto">✓ 자동 저장</small><button id=undo title="실행 취소 (Ctrl+Z)">↶ 실행 취소</button><button id=redo title="다시 실행 (Ctrl+Shift+Z)">↷</button><button id=clearAll>빈 방</button><button id=openFile>불러오기</button><input hidden type=file id=file accept=".json"><button class=green id=save>↓ 저장하기</button></header>
+<header><button class=green id=library>＋ 가구·인물</button><strong><a href="./?v=quick"><img alt="Roomly" src="logo.svg?v=smile" style="width:123px"></a></strong><input id=title value="나의 해피룸" aria-label="프로젝트 이름"><small id=statusText style="margin-right:auto">✓ 자동 저장</small><button id=undo title="실행 취소 (Ctrl+Z)">↶ 실행 취소</button><button id=redo title="다시 실행 (Ctrl+Shift+Z)">↷</button><button id=clearAll>빈 방</button><button id=openFile>불러오기</button><input hidden type=file id=file accept=".json"><button class=green id=save>저장·공유</button></header>
 <aside><div class=row><h3>가구 · 인물</h3><small id=count></small></div><input id=search placeholder="⌕　가구, 인물, 소품 검색"><div id=chips></div><div id=list></div></aside>
 <div id="levels"><button id="buildMenu">▦ 건물 유형</button><select id="floorSelect" aria-label="편집할 층"></select><button id="addLevel" title="빈 층 추가">＋ 층</button><button id="stairs">계단</button><button id="allLevels">전체 보기</button></div>
 <dialog id="building">
@@ -90,8 +90,30 @@ article .row button{flex:1;padding:9px 5px;font-size:13px}article .row button:nt
 #formats form>button{text-align:left;padding:14px;background:#dceeff}
 #formats form>button:last-child{background:var(--yellow)}
 </style>
+<style>
+#formats,#sharePreview{max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain}
+#sharePreview{width:min(480px,94vw);padding:18px;background:#fffdf6;color:#171717;border:2px solid;border-radius:22px;box-shadow:4px 4px #171717}
+#sharePreview::backdrop{background:#17171788}
+#sharePreview form{display:flex;align-items:center;justify-content:space-between;font-size:19px;font-weight:900}
+#sharePreview img{display:block;width:100%;height:auto;max-height:45vh;object-fit:contain;border:1px solid #ccc6b9;border-radius:14px;margin:12px 0;background:white}
+#sharePreview p{font-size:14px;line-height:1.55;word-break:keep-all}
+#sharePreview div{display:flex;gap:8px;flex-wrap:wrap}
+#sharePreview div>*{flex:1 0 auto;font:bold 14px system-ui;padding:12px 9px;text-align:center;text-decoration:none;color:#111;border:2px solid;border-radius:24px;box-shadow:2px 2px #111;background:#bce1ff}
+#sharePreview [hidden]{display:none}
+#sharePreview #sendImage{background:#ffdf30;flex-basis:100%}
+#sharePreview a[download]{background:#a5edc9}
+body:has(#sharePreview[open]){overflow:hidden}
+</style>
+<dialog id="sharePreview" aria-label="SNS 이미지 공유">
+<form method="dialog">SNS 이미지 공유<button aria-label="닫기">×</button></form>
+<img alt="공유할 인테리어 미리보기">
+<p role="status"></p>
+<div><button id="sendImage">↗ 공유할 앱 선택</button><button id="copyImage">이미지 복사</button><a download="Roomly.png">PNG 저장</a></div>
+<p>미리보기 이미지만 공유됩니다. 편집용 프로젝트 파일은 포함되지 않아요.</p>
+</dialog>
 <dialog id="formats" aria-labelledby="formatTitle"><form method="dialog">
-<div class="row"><h3 id="formatTitle">작품 저장</h3><button aria-label="닫기">×</button></div>
+<div class="row"><h3 id="formatTitle">저장 및 공유</h3><button aria-label="닫기">×</button></div>
+<button value="share" style="background:#ffb9d6">↗　SNS에 이미지 공유</button>
 <button value="png">PNG　현재 화면 이미지</button>
 <button value="pdf">PDF　현재 화면 한 페이지</button>
 <button value="json">JSON　다시 편집할 프로젝트</button>
@@ -783,6 +805,7 @@ function zoom(f){interact();Z=Math.max(.4,Math.min(4,Z*f));view()}
 cv.onwheel=e=>zoom(e.deltaY>0?.9:1.11);$('plus').onclick=()=>zoom(1.1);$('minus').onclick=()=>zoom(1/1.1);$('home').onclick=()=>{tool('');az=.62;el=.57;flat=false;Z=1;view()};$('three').onclick=()=>{tool('');flat=false;view()};$('topView').onclick=()=>{tool('');flat=true;view()}
 $('clearAll').textContent='층 비우기';$('clearAll').onclick=()=>{if(overview)goFloor(project.active);record();D.kind='자유형';D.items=[];D.lines=[];deselect();build()}
 $('title').onchange=e=>{record();project.name=e.target.value;save()}
+import {previewShare} from './share-view.js'
 import {saveView} from './export-view.js'
 const formats=$('formats')
 $('save').onclick=()=>{
@@ -799,7 +822,8 @@ formats.onclose=async()=>{
       mark.visible=false
       try{
         render.render(s,cam)
-        file=await saveView(cv,type)
+        file=await saveView(cv,type==='share'?'png':type)
+        if(type==='share')return previewShare(file)
       }finally{draw()}
     }
     const link=document.createElement('a')
@@ -860,8 +884,8 @@ aside .row:has(#quickRoom) h3{font-size:clamp(14px,4.3vw,17px);margin:0}
 <details><summary>03　가구와 소품 배치하기</summary><div>라이브러리에서 가구를 검색해 누른 뒤 원하는 자리로 끌어 보세요. 가구를 선택하면 세부 설정이 열립니다. 키보드에서는 R로 회전하고 Delete로 지울 수 있어요.</div></details>
 <details><summary>04　시점과 조명 바꾸기</summary><div>3D 뷰에서 빈 곳을 끌어 회전하고 휠이나 두 손가락으로 확대하세요. 조명 버튼으로 빛을 바꾸고 ‘기본 시점’으로 돌아올 수 있어요.</div></details>
 <details><summary>05　계단으로 층 연결하기</summary><div>‘＋ 층’으로 최대 8층까지 만들 수 있어요. 아래층에서 ‘계단’을 눌러 계단을 배치하고 위층에서 위치를 확인하세요. ‘전체 보기’로 층별 구조를 함께 살펴보세요.</div></details>
-<details><summary>06　저장하고 다시 열기</summary><div>작업은 현재 브라우저에 자동 저장됩니다. Ctrl+Z로 배치와 삭제를 취소하고 Ctrl+Shift+Z로 다시 실행하세요. 저장하기에서 현재 화면을 PNG나 PDF로 저장할 수 있습니다. 다른 기기에서 이어서 작업하려면 ‘저장하기’에서 JSON 파일을 내려받고 ‘불러오기’로 여세요. 편집기의 TOP은 가구 목록 맨 위로 이동합니다.</div></details>
-</div></dialog>
+<details><summary>06　저장하고 다시 열기</summary><div>작업은 현재 브라우저에 자동 저장됩니다. Ctrl+Z로 배치와 삭제를 취소하고 Ctrl+Shift+Z로 다시 실행하세요. ‘저장·공유’에서 현재 화면을 PNG나 PDF로 저장할 수 있습니다. 다른 기기에서 이어서 작업하려면 ‘저장·공유’에서 JSON 파일을 내려받고 ‘불러오기’로 여세요. 편집기의 TOP은 가구 목록 맨 위로 이동합니다.</div></details>
+<details><summary>07　SNS에 공유하기</summary><div>시점을 정한 뒤 ‘저장·공유’에서 ‘SNS에 이미지 공유’를 누르세요. 미리보기를 확인하고 앱을 선택하거나 PNG를 저장해 게시물에 첨부하세요.</div></details></div></dialog>
 <script>(()=>{const [help,up]=document.querySelectorAll('#quickRoom button'),book=document.getElementById('guideBook')
 const quick=help.parentElement,narrow=matchMedia("(max-width:900px),(max-height:560px)");function syncMenu(){if(narrow.matches&&document.body.classList.contains("open"))document.querySelector("aside .row").append(quick);else book.before(quick)}new MutationObserver(syncMenu).observe(document.body,{attributes:true,attributeFilter:["class"]});narrow.addEventListener("change",syncMenu);syncMenu();help.onclick=()=>{book.showModal();document.getElementById("guideBody").scrollTop=0}
 book.onclick=e=>{if(e.target===book){let r=book.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)book.close()}}
