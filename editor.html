@@ -68,10 +68,22 @@ article .row button{flex:1;padding:9px 5px;font-size:13px}article .row button:nt
 @media(max-width:1100px){#levels{left:246px}}
 @media(max-width:900px),(max-height:560px){#levels{left:0;top:54px}#levels>*{padding:7px 9px;font-size:12px}}
 @media(max-width:540px){#levels{top:94px;gap:3px}#levels>*{padding:5px 6px;font-size:11px}#floorSelect{width:26vw}#building{padding:15px}}
-@media(max-width:365px){#levels>*{padding:5px 3px;font-size:10px}}</style>
+@media(max-width:365px){#levels>*{padding:5px 3px;font-size:10px}}
+#levels>*{white-space:nowrap;padding-inline:clamp(5px,1vw,14px)}
+#levels #floorSelect{flex:1;max-width:180px}
+#deleteLevel{background:#ffd6dd}
+#restoreLevel{background:#c7f4db}
+@media(max-width:600px){
+ #levels{height:89px;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+ #levels>*{grid-column:span 2;font-size:12px;padding:3px}
+ #levels #buildMenu,#levels #stairs,#levels #allLevels{grid-row:1} #levels #floorSelect{grid-column:span 3;width:100%;max-width:none}
+ #levels #addLevel,#levels #deleteLevel,#levels #restoreLevel{grid-column:span 1;font-size:11px}
+ #stage{margin-top:89px}
+}
+</style>
 <header><button class=green id=library>＋ 가구·인물</button><strong><a href="./?v=quick"><img alt="Roomly" src="logo.svg?v=smile" style="width:123px"></a></strong><input id=title value="나의 해피룸" aria-label="프로젝트 이름"><small id=statusText style="margin-right:auto">✓ 자동 저장</small><button id=undo title="실행 취소 (Ctrl+Z)">↶ 실행 취소</button><button id=redo title="다시 실행 (Ctrl+Shift+Z)">↷</button><button id=clearAll>빈 방</button><button id=openFile>불러오기</button><input hidden type=file id=file accept=".json"><button class=green id=save>저장·공유</button></header>
 <aside><div class=row><h3>가구 · 인물</h3><small id=count></small></div><input id=search placeholder="⌕　가구, 인물, 소품 검색"><div id=chips></div><div id=list></div></aside>
-<div id="levels"><button id="buildMenu">▦ 건물 유형</button><select id="floorSelect" aria-label="편집할 층"></select><button id="addLevel" title="빈 층 추가">＋ 층</button><button id="stairs">계단</button><button id="allLevels">전체 보기</button></div>
+<div id="levels"><button id="buildMenu">▦ 건물 유형</button><select id="floorSelect" aria-label="편집할 층"></select><button id="addLevel" title="빈 층 추가">＋ 층</button><button id="deleteLevel" title="현재 층 삭제">층 삭제</button><button id="restoreLevel" title="최근 삭제한 층 복구">복구</button><button id="stairs">계단</button><button id="allLevels">전체 보기</button></div>
 <dialog id="building">
 <div class="row"><h3>건물 유형과 층 관리</h3><button onclick="this.closest('dialog').close()" aria-label="닫기">✕</button></div>
 <p>기본 배치를 골라 우리 공간에 맞게 바꿔 보세요.</p><div id="kinds"></div><p id="kindInfo"></p>
@@ -522,7 +534,7 @@ if(!(f.lines??[]).every(l=>[l.a.x,l.a.z,l.b.x,l.b.z].every(Number.isFinite)&&dis
 return {w:f.w,d:f.d,h:f.h,items:f.items,lines:f.lines||[],wall:f.wall,floor:f.floor,kind:Object.hasOwn(typeInfo,f.kind)?f.kind:'자유형',light:[0,1,2].includes(f.light)?f.light:0}}
 function decode(data){
 let arr=data.levels||[data];if(!Array.isArray(arr)||!arr.length||arr.length>maxLevels)throw Error()
-return {name:String(data.name||'나의 해피룸'),active:Number.isInteger(data.active)&&arr[data.active]?data.active:0,levels:arr.map(normalized),version:2}}
+return {name:String(data.name||'나의 해피룸'),active:Number.isInteger(data.active)&&arr[data.active]?data.active:0,trash:Array.isArray(data.trash)?data.trash.slice(-maxLevels).map(t=>({index:Math.max(0,parseInt(t.index)||0),floor:normalized(t.floor)})):[],levels:arr.map(normalized),version:2}}
 function serialize(){return JSON.stringify(project)}
 function loadProject(p){project=p;D=p.levels[p.active];overview=false;mode='';$('tools').style.display='none';$('plan').className='';cv.style.cursor='default';$('hint').textContent=hint;sel=-1;panel.hidden=true;document.body.classList.remove('open');build()}
 function updateBar(){
@@ -531,6 +543,9 @@ $('floorSelect').replaceChildren(...project.levels.map((f,j)=>new Option((j+1)+'
 $('allLevels').className=overview?'on':''
 $('allLevels').textContent=overview?'층 편집':'전체 보기'
 $('addLevel').disabled=project.levels.length>=maxLevels
+$('deleteLevel').disabled=project.levels.length===1
+$('restoreLevel').disabled=!project.trash.length||project.levels.length>=maxLevels
+$('restoreLevel').title=project.trash.length?'복구할 층 · '+project.trash.at(-1).floor.kind+' ('+project.trash.length+'개 보관)':'복구할 층 없음'
 $('allLevels').disabled=project.levels.length<2
 $('clearAll').title='현재 층의 가구와 직접 그린 벽만 비우기'
 $('hint').textContent=overview?'전체 층 미리보기 · 드래그로 회전 · 층을 선택하면 편집으로 돌아갑니다':mode?$('hint').textContent:hint}
@@ -542,7 +557,22 @@ $('floorSelect').onchange=e=>goFloor(+e.target.value)
 $('addLevel').onclick=()=>appendLevel(blank(D))
 $('allLevels').onclick=()=>{overview=!overview;flat=false;Z=1;tool('');build()}
 $('copyLevel').onclick=()=>{appendLevel(structuredClone(D));$('building').close()}
-$('dropLevel').onclick=()=>{if(project.levels.length<2)return;record();project.levels.splice(project.active,1);goFloor(Math.min(project.active,project.levels.length-1));$('building').close()}
+$('deleteLevel').onclick=$('dropLevel').onclick=()=>{
+ if(project.levels.length<2)return
+ record()
+ const index=project.active
+ project.trash.push({index,floor:project.levels.splice(index,1)[0]})
+ if(project.trash.length>maxLevels)project.trash.shift()
+ goFloor(Math.min(index,project.levels.length-1))
+ if($('building').open)$('building').close()
+}
+$('restoreLevel').onclick=()=>{
+ if(!project.trash.length||project.levels.length>=maxLevels)return
+ record()
+ const t=project.trash.pop(),i=Math.min(t.index,project.levels.length)
+ project.levels.splice(i,0,t.floor)
+ goFloor(i)
+}
 function openBuilding(){
 document.body.classList.remove('open')
 $('targetLevel').textContent=(project.active+1)+'층 · '+D.kind
@@ -817,7 +847,7 @@ formats.onclose=async()=>{
   if(!type)return
   try{
     let file
-    if(type==='json')file=new Blob([serialize()],{type:'application/json'})
+    if(type==='json')file=new Blob([JSON.stringify({...project,trash:undefined})],{type:'application/json'})
     else{
       mark.visible=false
       try{
