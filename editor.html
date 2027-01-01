@@ -653,7 +653,17 @@ $('library').onclick=()=>{tool('');document.body.classList.toggle('open')}
 stage.addEventListener('pointerdown',()=>document.body.classList.remove('open'),true)
 function record(){if(past.length>80)past.shift();past.push(serialize());future=[]}
 function save(){localStorage.roomly1=serialize();$('title').value=project.name;updateBar();$('undo').disabled=!past.length;$('redo').disabled=!future.length}
-function historyMove(a,b){if(a.length){b.push(serialize());loadProject(decode(JSON.parse(a.pop())))}}
+function historyMove(a,b){if(a.length){
+ const target=JSON.parse(a[a.length-1]),i=target.active
+ if(i!==project.active || target.levels.length!==project.levels.length){
+   const diff=target.levels.length-project.levels.length
+   const before=project.levels[i]?.items.length??0,after=target.levels[i].items.length
+   const action=diff?'층 수 '+project.levels.length+' → '+target.levels.length:
+     before!==after?'배치 수 '+before+' → '+after:
+     JSON.stringify(target.levels[i].items)!==JSON.stringify(project.levels[i].items)?'배치 위치·속성 변경':'방 설정 변경'
+   if(!confirm((a===past?'실행 취소':'다시 실행')+' · '+(i+1)+'층 '+target.levels[i].kind+'\n'+action+'\n이 상태로 이동할까요?'))return
+ }
+ b.push(serialize());loadProject(decode(JSON.parse(a.pop())))}}
 $('undo').onclick=()=>historyMove(past,future);$('redo').onclick=()=>historyMove(future,past)
 let pending=0,moving=false,settle,oldFlat=false,oldShort=false
 function sizeCanvas(){
